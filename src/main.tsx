@@ -5,6 +5,7 @@
 
 import { createRoot } from 'react-dom/client';
 import { track } from '@vercel/analytics';
+import { toPng, toBlob } from 'html-to-image';
 import App from './App.tsx';
 
 declare global {
@@ -15,6 +16,10 @@ declare global {
       track?: (eventName: string, data?: Record<string, string | number>) => void;
     };
     trackEvent?: (eventName: string, data?: Record<string, string | number>) => void;
+    puckedgeImageExport?: {
+      toPng: typeof toPng;
+      toBlob: typeof toBlob;
+    };
   }
 }
 
@@ -59,6 +64,7 @@ export function safeTrack(eventName: string, properties?: Record<string, unknown
 
 window.puckedgeTrack = safeTrack;
 window.trackEvent = trackEvent;
+window.puckedgeImageExport = { toPng, toBlob };
 
 // Flush any events that were dispatched prior to module script initialization
 try {

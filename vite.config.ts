@@ -5,10 +5,32 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'puckedge-lines-route',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url && (req.url === '/lines' || req.url.startsWith('/lines?') || req.url.startsWith('/lines#'))) {
+              req.url = req.url.replace(/^\/lines/, '/lines/index.html');
+            }
+            next();
+          });
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          lines: path.resolve(__dirname, 'lines/index.html'),
+        },
       },
     },
     server: {

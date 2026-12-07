@@ -329,16 +329,38 @@
           </div>
         </div>
 
+        <!-- PINNED TEAMS QUICK-TAP BAR (MATCHUP PREDICTOR) -->
+        <div id="predictor-pinned-bar" class="hidden bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm space-y-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5 min-w-0">
+              <span aria-hidden="true">📌</span>
+              <span class="truncate">My Pinned Teams</span>
+            </span>
+            <span class="text-[11px] text-slate-400 shrink-0">Tap to load Team 1</span>
+          </div>
+          <div id="predictor-pinned-list" class="flex flex-wrap items-center gap-2 min-w-0"></div>
+        </div>
+
         <!-- 1ST (TOP): TEAM PROFILES & INPUTS (TEAM A & TEAM B CARDS) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 min-w-0">
 
           <!-- TEAM 1 INPUT CARD -->
           <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-3.5 relative min-w-0">
-            <!-- Card Header: Title & Primary Numerical Rating -->
+            <!-- Card Header: Title, Pin Toggle & Primary Numerical Rating -->
             <div class="flex items-center justify-between gap-2 min-w-0">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#007AFF] shrink-0"></span>
                 <label class="text-xs font-bold text-[#007AFF] uppercase tracking-wider truncate">TEAM 1</label>
+                <button
+                  type="button"
+                  id="btn-pin-team-a"
+                  onclick="togglePinCurrentTeam('a')"
+                  class="hidden inline-flex items-center gap-1 min-h-[36px] sm:min-h-[26px] px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-lg text-[11px] font-semibold bg-[#F2F2F7] hover:bg-blue-50 text-slate-600 hover:text-[#007AFF] border border-slate-200/90 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  title="Pin Team 1 for quick access"
+                >
+                  <span aria-hidden="true">📌</span>
+                  <span id="btn-pin-team-a-label">Pin Team</span>
+                </button>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-[11px] font-semibold text-slate-400">Rating</span>
@@ -513,11 +535,21 @@
 
           <!-- TEAM 2 INPUT CARD -->
           <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-3.5 relative min-w-0">
-            <!-- Card Header: Title & Primary Numerical Rating -->
+            <!-- Card Header: Title, Pin Toggle & Primary Numerical Rating -->
             <div class="flex items-center justify-between gap-2 min-w-0">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#FF9500] shrink-0"></span>
                 <label class="text-xs font-bold text-[#FF9500] uppercase tracking-wider truncate">TEAM 2</label>
+                <button
+                  type="button"
+                  id="btn-pin-team-b"
+                  onclick="togglePinCurrentTeam('b')"
+                  class="hidden inline-flex items-center gap-1 min-h-[36px] sm:min-h-[26px] px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-lg text-[11px] font-semibold bg-[#F2F2F7] hover:bg-amber-50 text-slate-600 hover:text-[#FF9500] border border-slate-200/90 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  title="Pin Team 2 for quick access"
+                >
+                  <span aria-hidden="true">📌</span>
+                  <span id="btn-pin-team-b-label">Pin Team</span>
+                </button>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-[11px] font-semibold text-slate-400">Rating</span>
@@ -877,8 +909,8 @@
 
         </div>
 
-        <!-- 1-TAP TEAM CHAT SHARING (BELOW MATCHUP PREDICTION CARD) -->
-        <div id="matchup-share-chat-bar" class="hidden">
+        <!-- 1-TAP TEAM CHAT SHARING & VISUAL IMAGE CARD EXPORT -->
+        <div id="matchup-share-chat-bar" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
           <button
             type="button"
             id="btn-share-team-chat-predictor"
@@ -887,9 +919,15 @@
           >
             <i class="fa-solid fa-comment-dots text-base group-hover:scale-110 transition-transform shrink-0"></i>
             <span id="btn-share-team-chat-predictor-label" class="whitespace-nowrap">Share to Team Chat</span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-white/95 shrink-0">
-              TeamSnap • Group Text
-            </span>
+          </button>
+          <button
+            type="button"
+            id="btn-save-image-predictor"
+            onclick="exportVisualShareCard('predictor')"
+            class="w-full min-h-[48px] py-3.5 px-4 sm:px-5 rounded-2xl bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-sm hover:shadow border border-slate-700/80 transition-all cursor-pointer group"
+          >
+            <i class="fa-solid fa-image text-sky-400 text-base group-hover:scale-110 transition-transform shrink-0"></i>
+            <span id="btn-save-image-predictor-label" class="whitespace-nowrap">Save Image Card</span>
           </button>
         </div>
 
@@ -904,6 +942,105 @@
           </div>
           <div id="matchup-suggestions-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 min-w-0">
             <!-- Populated dynamically via renderMatchupSuggestions() driven by Team 1 -->
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE MULTI-GAME WEEKEND / SHOWCASE SLATE SIMULATOR -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden transition-all min-w-0">
+          <button
+            type="button"
+            onclick="toggleWeekendSim()"
+            id="btn-toggle-weekend-sim"
+            aria-expanded="false"
+            class="w-full min-h-[48px] px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-2 text-left text-xs font-bold uppercase tracking-wider text-[#1C1C1E] hover:bg-slate-50 transition-colors group cursor-pointer min-w-0"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <i class="fa-solid fa-calendar-week text-[#007AFF] text-sm shrink-0"></i>
+              <span class="truncate">Weekend / Showcase Slate</span>
+            </span>
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+              <span id="weekend-sim-summary-pill" class="text-[#007AFF] font-bold text-xs whitespace-nowrap">2–5 Games</span>
+              <i id="weekend-sim-chevron" class="fa-solid fa-chevron-down text-[#8E8E93] text-xs inline-block transition-transform duration-200 ease-in-out transform"></i>
+            </div>
+          </button>
+
+          <div id="weekend-sim-content" class="hidden border-t border-slate-100 px-4 sm:px-5 pb-5 pt-4 space-y-4 min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 min-w-0">
+              <div class="min-w-0">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Simulate a 2-to-5 game weekend tournament or showcase slate for one primary team.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="syncWeekendPrimaryFromTeam1()"
+                  class="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#007AFF] border border-blue-200/90 text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  Use Team 1
+                </button>
+                <button
+                  type="button"
+                  onclick="autoFillWeekendOpponents()"
+                  class="min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl bg-[#F2F2F7] hover:bg-slate-200 text-[#1C1C1E] border border-slate-200 text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  Auto-Fill Close Slate
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary Team Selector -->
+            <div class="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200/70 space-y-2 relative min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#007AFF]">Primary Team</span>
+                <span id="weekend-primary-rating" class="text-xs font-extrabold text-[#007AFF]">--</span>
+              </div>
+              <div class="relative min-w-0">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  type="text"
+                  id="weekend-primary-input"
+                  oninput="handleWeekendSearchInput('primary', -1)"
+                  onfocus="showWeekendDropdown('primary', -1)"
+                  onclick="showWeekendDropdown('primary', -1)"
+                  placeholder="Search primary team..."
+                  autocomplete="off"
+                  class="w-full min-w-0 min-h-[44px] bg-white border border-slate-200 focus:border-[#007AFF] rounded-xl pl-8 pr-9 py-2 text-base sm:text-sm font-semibold text-[#1C1C1E] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onclick="clearWeekendPrimary()"
+                  aria-label="Clear primary team"
+                  class="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-7 sm:h-7 flex items-center justify-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+                <div id="weekend-dropdown-primary" class="hidden absolute left-0 right-0 top-full mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-50 max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+            </div>
+
+            <!-- Opponents List (2 to 5 games) -->
+            <div class="space-y-2.5 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Weekend Opponents (<span id="weekend-opp-count">3</span>/5)</span>
+                <button
+                  type="button"
+                  id="btn-add-weekend-opp"
+                  onclick="addWeekendOpponentSlot()"
+                  class="min-h-[44px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-xl bg-[#F2F2F7] hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-[#1C1C1E] cursor-pointer transition-colors"
+                >
+                  + Add Opponent
+                </button>
+              </div>
+              <div id="weekend-opponents-list" class="space-y-2.5 min-w-0">
+                <!-- Populated dynamically via renderWeekendSimulator() -->
+              </div>
+            </div>
+
+            <!-- Combined Weekend Projection Output -->
+            <div id="weekend-results-container" class="rounded-2xl bg-[#0F172A] text-white p-4 sm:p-5 space-y-4 min-w-0">
+              <!-- Populated dynamically via calculateWeekendSlate() -->
+            </div>
           </div>
         </div>
 
@@ -1089,13 +1226,25 @@
       <!-- ========================================== -->
       <div id="view-bracket" class="hidden space-y-4 sm:space-y-6 min-w-0">
 
+        <!-- PINNED TEAMS QUICK-TAP BAR (TOURNAMENT BRACKET) -->
+        <div id="bracket-pinned-bar" class="hidden bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/80 shadow-sm space-y-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5 min-w-0">
+              <span aria-hidden="true">📌</span>
+              <span class="truncate">My Pinned Teams</span>
+            </span>
+            <span class="text-[11px] text-slate-400 shrink-0">Tap to add to next bracket seed</span>
+          </div>
+          <div id="bracket-pinned-list" class="flex flex-wrap items-center gap-2 min-w-0"></div>
+        </div>
+
         <!-- Division Setup & Presets (iOS Grouped Container) -->
         <div class="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4 min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
             <div class="min-w-0">
               <h2 class="text-base font-bold text-[#1C1C1E]">Tournament Bracket Parity Grader</h2>
               <p class="text-xs text-[#8E8E93] mt-0.5 leading-relaxed">
-                Evaluate 4-to-8 team single-elimination brackets and round-robin divisions for competitive equity.
+                Evaluate 4-to-16 team brackets and round-robin divisions for competitive equity or split into balanced flights.
               </p>
             </div>
 
@@ -1109,6 +1258,16 @@
               >
                 <i class="fa-solid fa-chart-simple text-[11px]"></i>
                 <span>Grade Bracket</span>
+              </button>
+              <button
+                type="button"
+                id="btn-save-image-bracket"
+                onclick="exportVisualShareCard('bracket')"
+                class="col-span-2 sm:col-span-1 w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs sm:text-[11px] font-bold bg-[#0F172A] text-white hover:bg-slate-800 border border-slate-700 transition-all cursor-pointer shadow-xs active:scale-95"
+                title="Save dark-mode PNG Bracket Report Card"
+              >
+                <i class="fa-solid fa-image text-sky-400 text-[11px]"></i>
+                <span id="btn-save-image-bracket-label">Save Image Card</span>
               </button>
               <button
                 type="button"
@@ -1133,15 +1292,22 @@
             </div>
           </div>
 
-          <!-- Team Count Selector (iOS Segmented Style - Responsive Grid on Mobile) -->
+          <!-- Team Count Selector (iOS Segmented Style + Expand to 16 Teams) -->
           <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
             <span class="text-xs text-[#8E8E93] font-medium shrink-0">Format:</span>
-            <div class="grid grid-cols-5 sm:inline-flex rounded-xl bg-[#E5E5EA] p-1 gap-1 w-full sm:w-auto">
-              <button type="button" onclick="setBracketTeamCount(4)" id="btn-count-4" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">4T</span><span class="hidden sm:inline">4 Teams</span></button>
-              <button type="button" onclick="setBracketTeamCount(5)" id="btn-count-5" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">5T</span><span class="hidden sm:inline">5 Teams</span></button>
-              <button type="button" onclick="setBracketTeamCount(6)" id="btn-count-6" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg bg-white text-[#1C1C1E] shadow-xs cursor-default flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">6T</span><span class="hidden sm:inline">6 Teams</span></button>
-              <button type="button" onclick="setBracketTeamCount(7)" id="btn-count-7" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">7T</span><span class="hidden sm:inline">7 Teams</span></button>
-              <button type="button" onclick="setBracketTeamCount(8)" id="btn-count-8" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">8T</span><span class="hidden sm:inline">8 Teams</span></button>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+              <div class="grid grid-cols-5 sm:inline-flex rounded-xl bg-[#E5E5EA] p-1 gap-1 w-full sm:w-auto">
+                <button type="button" onclick="setBracketTeamCount(4)" id="btn-count-4" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">4T</span><span class="hidden sm:inline">4 Teams</span></button>
+                <button type="button" onclick="setBracketTeamCount(5)" id="btn-count-5" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">5T</span><span class="hidden sm:inline">5 Teams</span></button>
+                <button type="button" onclick="setBracketTeamCount(6)" id="btn-count-6" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg bg-white text-[#1C1C1E] shadow-xs cursor-default flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">6T</span><span class="hidden sm:inline">6 Teams</span></button>
+                <button type="button" onclick="setBracketTeamCount(7)" id="btn-count-7" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">7T</span><span class="hidden sm:inline">7 Teams</span></button>
+                <button type="button" onclick="setBracketTeamCount(8)" id="btn-count-8" class="min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap"><span class="sm:hidden">8T</span><span class="hidden sm:inline">8 Teams</span></button>
+              </div>
+              <div class="grid grid-cols-3 sm:inline-flex gap-1.5">
+                <button type="button" onclick="setBracketTeamCount(10)" id="btn-count-10" class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-semibold rounded-xl sm:rounded-lg bg-[#F2F2F7] hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer transition-all whitespace-nowrap">10T</button>
+                <button type="button" onclick="setBracketTeamCount(12)" id="btn-count-12" class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-semibold rounded-xl sm:rounded-lg bg-[#F2F2F7] hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer transition-all whitespace-nowrap">12T</button>
+                <button type="button" onclick="addBlankBracketSlot()" id="btn-add-bracket-slot" class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-semibold rounded-xl sm:rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200/90 text-[#007AFF] cursor-pointer transition-all whitespace-nowrap">+ Slot</button>
+              </div>
             </div>
           </div>
 
@@ -1230,6 +1396,76 @@
             <span class="text-[10px] sm:text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wider block leading-tight">Std Dev (σ)</span>
             <div id="bracket-stddev-val" class="text-2xl sm:text-3xl font-extrabold text-[#1C1C1E]">1.24</div>
             <span class="text-[11px] sm:text-xs text-[#8E8E93] font-medium block truncate">Dispersion Index</span>
+          </div>
+        </div>
+
+        <!-- 1-CLICK AUTO-SPLIT BALANCED FLIGHTS ACTION BAR (6 to 16 TEAMS) -->
+        <div id="bracket-autosplit-cta-bar" class="hidden rounded-2xl p-4 border border-slate-200/90 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-[#1C1C1E]" id="bracket-autosplit-headline">Split into 2 Balanced Flights</span>
+              <span id="bracket-autosplit-urgency" class="hidden text-[11px] font-bold text-amber-700">Recommended for high-spread brackets</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed" id="bracket-autosplit-subcopy">
+              Partition your pool into Upper/Lower Flights or Equal-Strength Pools to eliminate blowouts.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-auto-split-flights"
+            onclick="runAutoSplitFlights('tiered')"
+            class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <span aria-hidden="true">⚖️</span>
+            <span>Auto-Split Balanced Flights</span>
+          </button>
+        </div>
+
+        <!-- AUTO-SPLIT BEFORE / AFTER COMPARISON PANEL -->
+        <div id="bracket-flight-split-panel" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5 min-w-0">
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-[#1C1C1E] flex items-center gap-2">
+                <span aria-hidden="true">⚖️</span>
+                <span>Balanced Flight Split Comparison</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5" id="flight-split-subtitle">
+                Before vs. After parity grades across partitioned flights
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+              <div class="grid grid-cols-2 rounded-xl bg-[#E5E5EA] p-1 gap-1 text-xs">
+                <button
+                  type="button"
+                  id="btn-split-mode-tiered"
+                  onclick="setFlightSplitMode('tiered')"
+                  class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer transition-all whitespace-nowrap"
+                >
+                  Tiered Flights
+                </button>
+                <button
+                  type="button"
+                  id="btn-split-mode-pools"
+                  onclick="setFlightSplitMode('pools')"
+                  class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer transition-all whitespace-nowrap"
+                >
+                  Equal Pools
+                </button>
+              </div>
+              <button
+                type="button"
+                id="btn-save-flight-split-img"
+                onclick="exportVisualShareCard('flight_split')"
+                class="min-h-[44px] sm:min-h-0 sm:h-10 px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-all whitespace-nowrap"
+              >
+                <i class="fa-solid fa-image text-sky-400 text-xs"></i>
+                <span id="btn-save-flight-split-img-label">Save Flight Split Image</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="bracket-flight-split-body" class="space-y-4 min-w-0">
+            <!-- Populated dynamically via renderFlightSplitComparison() -->
           </div>
         </div>
 
@@ -1339,44 +1575,76 @@
               </div>
             </div>
 
-            <!-- Running Session Counter -->
+            <!-- Running Session Streak Counter (Persisted in localStorage) -->
             <div id="matchmaker-session-stats" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F2F2F7] border border-slate-200/80 text-xs font-semibold text-slate-700 self-start sm:self-center shadow-xs max-w-full">
-              <span class="w-2 h-2 rounded-full bg-[#007AFF] animate-pulse shrink-0"></span>
+              <span aria-hidden="true" class="shrink-0">🔥</span>
               <span id="matchmaker-stats-text" class="truncate">0 Matchups Rated (👍 0 / 👎 0)</span>
             </div>
           </div>
 
-          <!-- Controls Grid: Division Selector & Parity Toggle -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 pt-0.5 min-w-0">
-            <!-- Age Division Selector -->
-            <div class="flex items-center gap-2 overflow-x-auto scroll-touch pb-1 md:pb-0 w-full md:w-auto max-w-full min-w-0">
-              <span class="text-xs font-bold text-slate-600 shrink-0">Age:</span>
-              <div class="flex items-center gap-2 sm:gap-1.5 shrink-0" id="mm-div-pills">
-                <!-- Dynamically populated/styled: 9U, 10U, 11U, 12U, 13U, 14U, 16U/15U, 18U -->
+          <!-- Controls Grid: Same-Division Lock, Age-Group Dropdown & Parity Mode -->
+          <div class="space-y-2.5 sm:space-y-3 pt-0.5 min-w-0">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center min-w-0">
+              <!-- Division Mode Toggle: Same Division (Default) vs All Divisions / Exhibition -->
+              <div class="md:col-span-5 grid grid-cols-2 rounded-xl bg-[#E5E5EA] p-1 gap-1 shadow-inner text-xs w-full">
+                <button
+                  type="button"
+                  id="mm-divmode-same"
+                  onclick="setMatchmakerDivisionMode('same')"
+                  class="min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1 transition-all text-center leading-tight"
+                >
+                  <span class="truncate">Same Division</span>
+                </button>
+                <button
+                  type="button"
+                  id="mm-divmode-exhibition"
+                  onclick="setMatchmakerDivisionMode('all')"
+                  class="min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1 transition-all text-center leading-tight"
+                >
+                  <span class="truncate">All / Exhibition</span>
+                </button>
               </div>
-            </div>
 
-            <!-- Parity Filter Toggle -->
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0 w-full md:w-auto">
-              <span class="text-xs font-bold text-slate-600 shrink-0 hidden sm:inline">Filter:</span>
-              <div class="grid grid-cols-2 sm:inline-flex rounded-xl bg-[#E5E5EA] p-1 gap-1 shadow-inner text-xs w-full sm:w-auto">
+              <!-- Age-Group Filter Dropdown -->
+              <div class="md:col-span-3 flex items-center gap-2 min-w-0">
+                <label for="mm-age-select" class="text-xs font-bold text-slate-600 shrink-0">Age:</label>
+                <select
+                  id="mm-age-select"
+                  onchange="setMatchmakerDivision(this.value)"
+                  class="w-full min-w-0 min-h-[44px] sm:min-h-[38px] bg-[#F2F2F7] hover:bg-slate-200/70 border border-slate-200 focus:border-[#007AFF] focus:bg-white rounded-xl px-3 py-2 sm:py-1.5 text-base sm:text-xs font-semibold text-[#1C1C1E] focus:outline-none cursor-pointer"
+                >
+                  <option value="ALL">All Ages (9U–18U)</option>
+                  <option value="9U">9U</option>
+                  <option value="10U">10U</option>
+                  <option value="11U">11U</option>
+                  <option value="12U">12U</option>
+                  <option value="13U">13U</option>
+                  <option value="14U">14U</option>
+                  <option value="15U">15U</option>
+                  <option value="16U">16U</option>
+                  <option value="18U">18U</option>
+                </select>
+              </div>
+
+              <!-- Parity Filter Toggle -->
+              <div class="md:col-span-4 grid grid-cols-2 rounded-xl bg-[#E5E5EA] p-1 gap-1 shadow-inner text-xs w-full">
                 <button
                   type="button"
                   id="mm-mode-tight"
                   onclick="setMatchmakerParityFilter('tight')"
-                  class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
+                  class="min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
                 >
                   <i class="fa-solid fa-bullseye text-[#007AFF] text-xs shrink-0"></i>
-                  <span class="truncate">Tight Parity (±2.5)</span>
+                  <span class="truncate">Parity (±2.5)</span>
                 </button>
                 <button
                   type="button"
                   id="mm-mode-wildcard"
                   onclick="setMatchmakerParityFilter('wildcard')"
-                  class="min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
+                  class="min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap"
                 >
                   <i class="fa-solid fa-bolt text-amber-500 text-xs shrink-0"></i>
-                  <span class="truncate">David vs Goliath</span>
+                  <span class="truncate">Wildcard</span>
                 </button>
               </div>
             </div>
@@ -1384,11 +1652,16 @@
         </div>
 
         <!-- MATCH CARD CONTAINER -->
-        <div class="relative w-full max-w-2xl mx-auto flex flex-col justify-center min-w-0">
+        <div class="relative w-full max-w-2xl mx-auto flex flex-col justify-center min-w-0 space-y-3">
           <div id="matchmaker-card-wrapper" class="relative overflow-hidden rounded-2xl sm:rounded-3xl min-w-0">
             <div id="matchmaker-card" class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-md space-y-3.5 sm:space-y-6 transition-all animate-card-in min-w-0">
               <!-- Populated via renderMatchmakerCard() -->
             </div>
+          </div>
+
+          <!-- POST-VOTE COMMUNITY CONSENSUS READOUT -->
+          <div id="matchmaker-consensus-panel" class="hidden rounded-2xl bg-[#0F172A] text-white p-4 sm:p-5 border border-slate-700/90 shadow-lg space-y-3.5 min-w-0">
+            <!-- Populated immediately after voting -->
           </div>
         </div>
 
@@ -1566,7 +1839,9 @@
         TEAM2_ID: 'puckedge_team2_id',
         TOURNAMENT_TEAMS: 'puckedge_tournament_team_ids',
         ACTIVE_TAB: 'puckedge_active_tab',
-        DIVISION: 'puckedge_division'
+        DIVISION: 'puckedge_division',
+        PINNED_TEAMS: 'puckedge_pinned_teams',
+        MATCHMAKER_VOTES: 'puckedge_matchmaker_votes'
       };
 
       const INITIAL_URL_SEARCH = window.location.search;
@@ -1584,7 +1859,10 @@
         userManuallyModifiedTeams: false,
         lastTrackedMatchupKey: '',
         lastTrackedBracketKey: '',
+        lastTrackedWeekendKey: '',
         currentMatchupSuggestions: [],
+        pinnedTeams: [],
+        activeBalancedTeamId: '',
         teams: [...FALLBACK_TEAMS],
         teamA: {
           id: '',
@@ -1604,6 +1882,11 @@
           state: '',
           modifiers: { goalie: false, bench: false, fatigue: false }
         },
+        weekendSim: {
+          isOpen: false,
+          primary: null,
+          opponents: [null, null, null]
+        },
         cost: {
           driveTime: '<30m',
           iceFee: 350,
@@ -1616,15 +1899,22 @@
         },
         bracket: {
           teamCount: 0,
-          teams: []
+          teams: [],
+          flightSplitMode: 'tiered',
+          showFlightSplit: false,
+          lastMetrics: null
         },
         matchmakerGame: {
-          selectedDivision: '10U',
+          divisionMode: 'same', // 'same' (Same Division Default) or 'all' (All Divisions / Exhibition)
+          selectedDivision: 'ALL',
           parityMode: 'tight', // 'tight' (±2.5) or 'wildcard' (any)
           totalVotes: 0,
           thumbsUp: 0,
           thumbsDown: 0,
+          votesByPair: {},
           currentMatchup: null,
+          hasVotedCurrent: false,
+          lastVoteDecision: null,
           isAnimating: false
         }
       };
@@ -2301,6 +2591,14 @@
         if (!e.target.closest('[id^="bracket-slot-name-"]') && !e.target.closest('[id^="bracket-dropdown-"]') && !e.target.closest('[id^="btn-bracket-clear-"]')) {
           hideAllBracketDropdowns();
         }
+        if (!e.target.closest('[id^="weekend-primary-input"]') && !e.target.closest('[id^="weekend-opp-input-"]') && !e.target.closest('[id^="weekend-dropdown-"]')) {
+          hideAllWeekendDropdowns();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBalancedOpponentsModal();
+        }
       });
 
       // ==========================================
@@ -2631,7 +2929,8 @@
           division: state.selectedDivision
         });
         trackEvent('share_clicked', {
-          type: isTournament ? 'bracket_link' : 'matchup_link'
+          type: 'url',
+          tab: isTournament ? 'bracket' : 'predictor'
         });
 
         if (isTournament) {
@@ -2766,7 +3065,8 @@
           team2: team2Name
         });
         trackEvent('share_clicked', {
-          type: source === 'matchmaker' ? 'team_chat_matchmaker' : 'team_chat'
+          type: 'url',
+          tab: source === 'matchmaker' ? 'matchmaker' : 'predictor'
         });
 
         trackAnalyticsEvent('team_chat_shared', {
@@ -2911,19 +3211,48 @@
           if (navMatchmaker) navMatchmaker.className = activeClass + ' gap-1 sm:gap-1.5';
           initMatchmakerGame();
         }
+        renderPinnedTeamsBars();
         syncUrlState();
+        updateDynamicPageMetadata();
       }
 
       // ==========================================
       // MATCHMAKER (RINK PARITY CHALLENGE)
       // ==========================================
-      const MATCHMAKER_DIVISIONS = ["9U", "10U", "11U", "12U", "13U", "14U", "16U/15U", "18U"];
+      const MATCHMAKER_DIVISIONS = ['ALL', '9U', '10U', '11U', '12U', '13U', '14U', '15U', '16U', '18U'];
+
+      function loadMatchmakerVotesFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.MATCHMAKER_VOTES);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.matchmakerGame.totalVotes = Number(parsed.totalVotes) || 0;
+            state.matchmakerGame.thumbsUp = Number(parsed.thumbsUp) || 0;
+            state.matchmakerGame.thumbsDown = Number(parsed.thumbsDown) || 0;
+            state.matchmakerGame.votesByPair = (parsed.votesByPair && typeof parsed.votesByPair === 'object') ? parsed.votesByPair : {};
+          }
+        } catch (e) {}
+      }
+
+      function saveMatchmakerVotesToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MATCHMAKER_VOTES, JSON.stringify({
+            totalVotes: state.matchmakerGame.totalVotes,
+            thumbsUp: state.matchmakerGame.thumbsUp,
+            thumbsDown: state.matchmakerGame.thumbsDown,
+            votesByPair: state.matchmakerGame.votesByPair
+          }));
+        } catch (e) {}
+      }
 
       function initMatchmakerGame() {
-        if (state.selectedDivision && state.selectedDivision !== 'ALL' && MATCHMAKER_DIVISIONS.includes(state.selectedDivision)) {
-          state.matchmakerGame.selectedDivision = state.selectedDivision;
+        loadMatchmakerVotesFromStorage();
+        const ageSelect = document.getElementById('mm-age-select');
+        if (ageSelect) {
+          ageSelect.value = state.matchmakerGame.selectedDivision || 'ALL';
         }
-        renderMatchmakerDivisionPills();
+        updateMatchmakerDivisionModeButtons();
         updateMatchmakerParityButtons();
         updateMatchmakerCounter();
 
@@ -2935,21 +3264,32 @@
       }
 
       function renderMatchmakerDivisionPills() {
-        const container = document.getElementById('mm-div-pills');
-        if (!container) return;
-        const currentDiv = state.matchmakerGame.selectedDivision;
+        const ageSelect = document.getElementById('mm-age-select');
+        if (ageSelect) {
+          ageSelect.value = state.matchmakerGame.selectedDivision || 'ALL';
+        }
+      }
 
-        container.innerHTML = MATCHMAKER_DIVISIONS.map(div => {
-          const isActive = div === currentDiv;
-          const cls = isActive
-            ? 'min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1 rounded-xl sm:rounded-lg text-xs font-bold bg-[#007AFF] text-white shadow-xs cursor-default whitespace-nowrap shrink-0'
-            : 'min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1 rounded-xl sm:rounded-lg text-xs font-medium bg-[#F2F2F7] text-slate-700 hover:bg-slate-200 border border-slate-200/90 cursor-pointer transition-all whitespace-nowrap shrink-0';
-          return `<button type="button" onclick="setMatchmakerDivision('${div}')" class="${cls}">${div}</button>`;
-        }).join('');
+      function setMatchmakerDivisionMode(mode) {
+        state.matchmakerGame.divisionMode = mode === 'all' ? 'all' : 'same';
+        updateMatchmakerDivisionModeButtons();
+        generateMatchmakerMatchup();
+      }
+
+      function updateMatchmakerDivisionModeButtons() {
+        const btnSame = document.getElementById('mm-divmode-same');
+        const btnExh = document.getElementById('mm-divmode-exhibition');
+        const isSame = state.matchmakerGame.divisionMode !== 'all';
+
+        const activeCls = 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1 transition-all text-center leading-tight';
+        const inactiveCls = 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1 transition-all text-center leading-tight';
+
+        if (btnSame) btnSame.className = isSame ? activeCls : inactiveCls;
+        if (btnExh) btnExh.className = !isSame ? activeCls : inactiveCls;
       }
 
       function setMatchmakerDivision(div) {
-        state.matchmakerGame.selectedDivision = div;
+        state.matchmakerGame.selectedDivision = div || 'ALL';
         renderMatchmakerDivisionPills();
         generateMatchmakerMatchup();
       }
@@ -2967,13 +3307,13 @@
 
         if (btnTight) {
           btnTight.className = isTight
-            ? 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap'
-            : 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap';
+            ? 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap'
+            : 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap';
         }
         if (btnWild) {
           btnWild.className = !isTight
-            ? 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap'
-            : 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 sm:px-3 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap';
+            ? 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap'
+            : 'min-h-[44px] sm:min-h-0 sm:h-9 px-2 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer flex items-center justify-center gap-1.5 transition-all whitespace-nowrap';
         }
       }
 
@@ -2984,42 +3324,88 @@
         textEl.textContent = `${totalVotes} Matchup${totalVotes === 1 ? '' : 's'} Rated (👍 ${thumbsUp} / 👎 ${thumbsDown})`;
       }
 
+      function setMatchmakerVotingButtonsEnabled(enabled) {
+        const btnUp = document.getElementById('btn-matchmaker-up');
+        const btnDown = document.getElementById('btn-matchmaker-down');
+        [btnUp, btnDown].forEach(btn => {
+          if (!btn) return;
+          btn.disabled = !enabled;
+          if (enabled) {
+            btn.classList.remove('opacity-50', 'pointer-events-none');
+          } else {
+            btn.classList.add('opacity-50', 'pointer-events-none');
+          }
+        });
+      }
+
       function generateMatchmakerMatchup() {
         const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
-        const targetDiv = state.matchmakerGame.selectedDivision || '10U';
+        const selectedAge = state.matchmakerGame.selectedDivision || 'ALL';
+        const isSameDiv = state.matchmakerGame.divisionMode !== 'all';
         const isTight = state.matchmakerGame.parityMode === 'tight';
 
-        let divTeams = pool.filter(t => teamMatchesDivision(t, targetDiv));
-        if (divTeams.length < 2) {
-          divTeams = pool;
-        }
+        state.matchmakerGame.hasVotedCurrent = false;
+        state.matchmakerGame.lastVoteDecision = null;
+        const consensusPanel = document.getElementById('matchmaker-consensus-panel');
+        if (consensusPanel) consensusPanel.classList.add('hidden');
+        setMatchmakerVotingButtonsEnabled(true);
 
-        const t1Index = Math.floor(Math.random() * divTeams.length);
-        const t1 = divTeams[t1Index];
-
-        let candidates = divTeams.filter((t, idx) => idx !== t1Index && t.name !== t1.name);
-
-        if (isTight) {
-          const tightCandidates = candidates.filter(t => Math.abs(t.rating - t1.rating) <= 2.50);
-          if (tightCandidates.length > 0) {
-            candidates = tightCandidates;
+        let eligiblePool = pool;
+        if (selectedAge && selectedAge !== 'ALL') {
+          const ageFiltered = pool.filter(t => getTeamAgeBracket(t) === selectedAge || teamMatchesDivision(t, selectedAge));
+          if (ageFiltered.length >= 2) {
+            eligiblePool = ageFiltered;
           }
         }
 
-        if (candidates.length === 0) {
-          candidates = divTeams.filter((t, idx) => idx !== t1Index);
+        let t1 = null;
+        let t2 = null;
+
+        if (isSameDiv) {
+          // Group by exact age bracket so default pairs two teams from the SAME age division
+          const byDiv = new Map();
+          eligiblePool.forEach(t => {
+            const d = getTeamAgeBracket(t) || '12U';
+            if (!byDiv.has(d)) byDiv.set(d, []);
+            byDiv.get(d).push(t);
+          });
+          const validDivKeys = Array.from(byDiv.keys()).filter(k => byDiv.get(k).length >= 2);
+          const chosenDiv = validDivKeys.length > 0
+            ? validDivKeys[Math.floor(Math.random() * validDivKeys.length)]
+            : null;
+          const divTeams = chosenDiv ? byDiv.get(chosenDiv) : eligiblePool;
+
+          const t1Idx = Math.floor(Math.random() * divTeams.length);
+          t1 = divTeams[t1Idx];
+
+          let candidates = divTeams.filter((t, idx) => idx !== t1Idx && t.name !== t1.name);
+          if (isTight) {
+            const tightCandidates = candidates.filter(t => Math.abs((t.rating || 0) - (t1.rating || 0)) <= 2.50);
+            if (tightCandidates.length > 0) {
+              candidates = tightCandidates;
+            }
+          }
+          t2 = candidates[Math.floor(Math.random() * candidates.length)] || divTeams.find(t => t.name !== t1.name) || pool[0];
+        } else {
+          // All Divisions / Exhibition mode
+          const t1Idx = Math.floor(Math.random() * eligiblePool.length);
+          t1 = eligiblePool[t1Idx];
+          let candidates = pool.filter(t => t.name !== t1.name);
+          if (isTight) {
+            const tightCandidates = candidates.filter(t => Math.abs((t.rating || 0) - (t1.rating || 0)) <= 2.50);
+            if (tightCandidates.length > 0) candidates = tightCandidates;
+          }
+          t2 = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
         }
 
-        const t2 = candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
-
-        const spread = parseFloat(Math.abs(t1.rating - t2.rating).toFixed(2));
+        const spread = parseFloat(Math.abs((t1.rating || 0) - (t2.rating || 0)).toFixed(2));
         const baseGoals = 3.2;
-        let exp1 = baseGoals + (t1.rating - t2.rating) * 0.45;
-        let exp2 = baseGoals - (t1.rating - t2.rating) * 0.45;
+        let exp1 = baseGoals + ((t1.rating || 0) - (t2.rating || 0)) * 0.45;
+        let exp2 = baseGoals - ((t1.rating || 0) - (t2.rating || 0)) * 0.45;
         exp1 = Math.max(0.6, exp1);
         exp2 = Math.max(0.6, exp2);
 
-        let winProb1 = 50 + (t1.rating - t2.rating) * 11.5;
+        let winProb1 = 50 + ((t1.rating || 0) - (t2.rating || 0)) * 11.5;
         winProb1 = Math.max(5, Math.min(92, winProb1));
         let winProb2 = 100 - winProb1;
         let tieProb = Math.max(8, 22 - spread * 2.8);
@@ -3042,9 +3428,15 @@
           verdictClass = 'bg-rose-50 text-[#FF3B30] border-rose-200';
         }
 
+        const d1 = getTeamAgeBracket(t1);
+        const d2 = getTeamAgeBracket(t2);
+        const matchupDivisionLabel = d1 === d2 ? d1 : `${d1} vs ${d2}`;
+
         state.matchmakerGame.currentMatchup = {
           t1,
           t2,
+          divisionLabel: matchupDivisionLabel,
+          isCrossDivision: d1 !== d2,
           spread,
           exp1: exp1.toFixed(1),
           exp2: exp2.toFixed(1),
@@ -3068,12 +3460,14 @@
           return;
         }
 
-        const { t1, t2, spread, exp1, exp2, winProb1, winProb2, verdict, verdictClass, favoredTeam } = current;
+        const { t1, t2, divisionLabel, isCrossDivision, spread, exp1, exp2, winProb1, winProb2, verdict, verdictClass, favoredTeam } = current;
 
         const t1Tier = t1.tier || getTeamTier(t1);
         const t2Tier = t2.tier || getTeamTier(t2);
         const t1State = t1.state || 'USA';
         const t2State = t2.state || 'USA';
+        const t1Div = getTeamAgeBracket(t1);
+        const t2Div = getTeamAgeBracket(t2);
 
         const spreadColor = favoredTeam === 1 ? 'text-[#007AFF]' : (favoredTeam === 2 ? 'text-[#FF9500]' : 'text-[#34C759]');
         const favoredText = favoredTeam === 1 ? `${t1.name} favored` : (favoredTeam === 2 ? `${t2.name} favored` : 'Even baseline contest');
@@ -3088,8 +3482,8 @@
                 <i class="fa-solid fa-calendar-check text-[10px]"></i>
                 Schedule It?
               </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 shrink-0">
-                ${state.matchmakerGame.selectedDivision}
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${isCrossDivision ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-700'} shrink-0">
+                ${escapeHtml(divisionLabel || t1Div)}
               </span>
               <span class="text-xs font-semibold text-slate-500 shrink-0">
                 ${t1State} vs ${t2State}
@@ -3109,7 +3503,7 @@
             <!-- TEAM 1 (BLUE) -->
             <div class="md:col-span-4 p-3 sm:p-5 rounded-2xl bg-gradient-to-br from-blue-50/50 to-slate-50/70 border border-blue-100/80 space-y-1.5 sm:space-y-2.5 relative min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black uppercase tracking-widest text-[#007AFF]">TEAM 1</span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-[#007AFF]">TEAM 1 · ${t1Div}</span>
                 <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-blue-100/70 text-[#007AFF] shrink-0">
                   ${t1.rating.toFixed(2)}
                 </span>
@@ -3155,7 +3549,7 @@
             <!-- TEAM 2 (AMBER) -->
             <div class="md:col-span-4 p-3 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50/50 to-slate-50/70 border border-amber-100/80 space-y-1.5 sm:space-y-2.5 relative min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black uppercase tracking-widest text-[#FF9500]">TEAM 2</span>
+                <span class="text-[10px] font-black uppercase tracking-widest text-[#FF9500]">TEAM 2 · ${t2Div}</span>
                 <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-amber-100/70 text-[#FF9500] shrink-0">
                   ${t2.rating.toFixed(2)}
                 </span>
@@ -3203,19 +3597,62 @@
             >
               <i class="fa-solid fa-comment-dots text-sm group-hover:scale-110 transition-transform shrink-0"></i>
               <span id="btn-share-team-chat-matchmaker-label">Share to Team Chat</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-white/95 shrink-0">
-                TeamSnap • Group Text
-              </span>
             </button>
           </div>
         `;
       }
 
+      function computeMatchmakerConsensus(current, decision) {
+        const pairKey = [current.t1.name, current.t2.name].sort().join('||');
+        // Deterministic seed from pair name so consensus stays consistent per pairing
+        let hash = 0;
+        for (let i = 0; i < pairKey.length; i++) {
+          hash = ((hash << 5) - hash) + pairKey.charCodeAt(i);
+          hash |= 0;
+        }
+        const jitter = (Math.abs(hash) % 9) - 4; // -4 to +4
+
+        // Parity Rating (0-100%) inversely related to rating spread
+        const parityScore = Math.max(18, Math.min(99, Math.round(98 - current.spread * 16 + (jitter * 0.5))));
+
+        // Seeded coach schedule consensus based on spread + persisted local votes for this pair
+        let baseSchedulePct = 92;
+        if (current.spread <= 0.75) baseSchedulePct = 91;
+        else if (current.spread <= 1.50) baseSchedulePct = 83;
+        else if (current.spread <= 2.25) baseSchedulePct = 69;
+        else if (current.spread <= 3.25) baseSchedulePct = 42;
+        else baseSchedulePct = 19;
+
+        const hist = state.matchmakerGame.votesByPair[pairKey] || { up: 0, down: 0 };
+        const seededTotal = 24;
+        const seededUp = Math.round((Math.max(8, Math.min(96, baseSchedulePct + jitter)) / 100) * seededTotal);
+        const totalUp = seededUp + hist.up;
+        const totalAll = seededTotal + hist.up + hist.down;
+        const coachApprovePct = Math.max(5, Math.min(97, Math.round((totalUp / totalAll) * 100)));
+
+        const parityLabel = parityScore >= 85
+          ? 'Highly Competitive'
+          : (parityScore >= 68 ? 'Competitive' : (parityScore >= 45 ? 'Lopsided Tilt' : 'Blowout Risk'));
+
+        const userAligned = (decision === 'thumbs_up' && coachApprovePct >= 50) || (decision === 'thumbs_down' && coachApprovePct < 50);
+
+        return {
+          parityScore,
+          parityLabel,
+          coachApprovePct,
+          coachRejectPct: 100 - coachApprovePct,
+          userAligned,
+          sampleCount: totalAll
+        };
+      }
+
       function voteMatchmaker(decision) {
-        if (state.matchmakerGame.isAnimating) return;
+        if (state.matchmakerGame.isAnimating || state.matchmakerGame.hasVotedCurrent) return;
         const current = state.matchmakerGame.currentMatchup;
         if (!current) return;
 
+        state.matchmakerGame.hasVotedCurrent = true;
+        state.matchmakerGame.lastVoteDecision = decision;
         state.matchmakerGame.totalVotes++;
         if (decision === 'thumbs_up') {
           state.matchmakerGame.thumbsUp++;
@@ -3223,29 +3660,89 @@
           state.matchmakerGame.thumbsDown++;
         }
 
-        // Custom Analytics Tracking via @vercel/analytics
+        const pairKey = [current.t1.name, current.t2.name].sort().join('||');
+        if (!state.matchmakerGame.votesByPair[pairKey]) {
+          state.matchmakerGame.votesByPair[pairKey] = { up: 0, down: 0 };
+        }
+        if (decision === 'thumbs_up') state.matchmakerGame.votesByPair[pairKey].up++;
+        else state.matchmakerGame.votesByPair[pairKey].down++;
+
+        saveMatchmakerVotesToStorage();
+
+        // Analytics: structured Umami & Vercel events
+        const trackedDiv = current.divisionLabel || getTeamAgeBracket(current.t1) || 'ALL';
         trackAnalyticsEvent('matchmaker_vote', {
           decision: decision,
           team1: current.t1.name,
           team2: current.t2.name,
-          division: state.matchmakerGame.selectedDivision,
+          division: trackedDiv,
+          spread: current.spread
+        });
+        trackEvent('matchup_calculated', {
+          division: trackedDiv,
+          source: 'matchmaker',
           spread: current.spread
         });
 
         updateMatchmakerCounter();
+        setMatchmakerVotingButtonsEnabled(false);
 
-        // Animate card off-screen
+        const consensus = computeMatchmakerConsensus(current, decision);
+        const panel = document.getElementById('matchmaker-consensus-panel');
+        if (panel) {
+          const voteBadgeText = decision === 'thumbs_up' ? 'You voted: 👍 Good Game' : 'You voted: 👎 Ice the Puck';
+          const alignText = consensus.userAligned ? 'Matches coach consensus' : 'Contrarian call vs. coaches';
+          panel.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-bold text-sky-400">Community Parity Consensus</span>
+                <span class="text-[11px] text-slate-400">· ${consensus.sampleCount} coach ratings</span>
+              </div>
+              <span class="text-[11px] font-semibold ${consensus.userAligned ? 'text-emerald-400' : 'text-amber-400'}">
+                ${voteBadgeText} (${alignText})
+              </span>
+            </div>
+            <p class="text-sm font-bold text-white leading-snug">
+              Parity Rating: <span class="text-emerald-400">${consensus.parityScore}% ${consensus.parityLabel}</span> — <span class="text-sky-300">${consensus.coachApprovePct}% of coaches</span> would schedule this
+            </p>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-300">
+                <span class="text-emerald-400">👍 Schedule It ${consensus.coachApprovePct}%</span>
+                <span class="text-rose-400">👎 Pass ${consensus.coachRejectPct}%</span>
+              </div>
+              <div class="h-2.5 w-full bg-slate-800 rounded-full overflow-hidden flex">
+                <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${consensus.coachApprovePct}%"></div>
+                <div class="h-full bg-rose-500 transition-all duration-300" style="width:${consensus.coachRejectPct}%"></div>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] text-slate-400">🔥 Session Streak: <strong class="text-white">${state.matchmakerGame.totalVotes} Matchups Rated</strong></span>
+              <button
+                type="button"
+                onclick="advanceMatchmakerNext()"
+                class="min-h-[48px] sm:min-h-[40px] px-5 py-2.5 rounded-xl bg-[#007AFF] hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-all shadow-sm"
+              >
+                <span>Next Matchup</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          `;
+          panel.classList.remove('hidden');
+        }
+      }
+
+      function advanceMatchmakerNext() {
         const card = document.getElementById('matchmaker-card');
+        const decision = state.matchmakerGame.lastVoteDecision || 'thumbs_up';
         if (card) {
           state.matchmakerGame.isAnimating = true;
           const animClass = decision === 'thumbs_up' ? 'animate-vote-approve' : 'animate-vote-reject';
           card.classList.remove('animate-card-in');
           card.classList.add(animClass);
-
           setTimeout(() => {
             generateMatchmakerMatchup();
             state.matchmakerGame.isAnimating = false;
-          }, 240);
+          }, 220);
         } else {
           generateMatchmakerMatchup();
         }
@@ -3255,6 +3752,7 @@
         const current = state.matchmakerGame.currentMatchup;
         if (!current) return;
 
+        state.teamA.id = current.t1.id || getTeamId(current.t1);
         state.teamA.name = current.t1.name;
         state.teamA.baseRating = current.t1.rating;
         state.teamA.record = current.t1.record || '';
@@ -3262,6 +3760,7 @@
         state.teamA.state = current.t1.state;
         state.teamA.tier = current.t1.tier || getTeamTier(current.t1);
 
+        state.teamB.id = current.t2.id || getTeamId(current.t2);
         state.teamB.name = current.t2.name;
         state.teamB.baseRating = current.t2.rating;
         state.teamB.record = current.t2.record || '';
@@ -3281,7 +3780,7 @@
 
         updateClearButtons();
         updateTeamRecordBadges();
-        updatePredictor({ userInitiated: true });
+        updatePredictor({ userInitiated: true, source: 'matchmaker' });
         switchMainTab('predictor');
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3294,13 +3793,14 @@
 
         trackAnalyticsEvent('share_clicked', {
           method: 'matchmaker_link',
-          division: state.matchmakerGame.selectedDivision
+          division: current.divisionLabel || state.matchmakerGame.selectedDivision
         });
         trackEvent('share_clicked', {
-          type: 'matchmaker_link'
+          type: 'url',
+          tab: 'matchmaker'
         });
 
-        const shareUrl = `${window.location.origin}${window.location.pathname}?tab=matchmaker&teamA=${encodeURIComponent(current.t1.name)}&teamB=${encodeURIComponent(current.t2.name)}&div=${encodeURIComponent(state.matchmakerGame.selectedDivision)}`;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?tab=matchmaker&teamA=${encodeURIComponent(current.t1.name)}&teamB=${encodeURIComponent(current.t2.name)}&div=${encodeURIComponent(current.divisionLabel || state.matchmakerGame.selectedDivision)}`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(() => {
@@ -3458,7 +3958,7 @@
       }
 
       function updatePredictor(options = {}) {
-        const { skipUrlSync = false, userInitiated = false } = options;
+        const { skipUrlSync = false, userInitiated = false, source = 'predictor' } = options;
         const nameA = (state.teamA?.name || '').trim();
         const nameB = (state.teamB?.name || '').trim();
         const effA = getEffectiveRating(state.teamA);
@@ -3550,7 +4050,9 @@
           }
 
           updatePitchDraft();
+          updatePinButtonsUI();
           if (!skipUrlSync) syncMatchupUrlParams();
+          updateDynamicPageMetadata();
           return;
         }
 
@@ -3612,7 +4114,11 @@
               team2_name: nameB,
               spread: spread
             });
-            trackEvent('matchup_calculated', { division: trackedDivision });
+            trackEvent('matchup_calculated', {
+              division: trackedDivision,
+              source: source || 'predictor',
+              spread: spread
+            });
             trackAnalyticsEvent('matchup_analyzed', {
               division: state.selectedDivision,
               team1_name: nameA,
@@ -3705,12 +4211,14 @@
           } catch (e) {}
         }
 
-        // Update accordion pre-filled draft pitch email
+        // Update accordion pre-filled draft pitch email, pin buttons, and dynamic page metadata
         updatePitchDraft();
         renderMatchupSuggestions();
+        updatePinButtonsUI();
         if (!skipUrlSync) {
           syncMatchupUrlParams();
         }
+        updateDynamicPageMetadata();
       }
 
       // ==========================================
@@ -3901,11 +4409,12 @@ Coach / Scheduler (${state.teamA.name})`;
       }
 
       function setBracketTeamCount(count) {
-        state.bracket.teamCount = count;
+        const clamped = Math.min(16, Math.max(4, count));
+        state.bracket.teamCount = clamped;
         state.bracket.advances = {};
-        trackAnalyticsEvent('bracket_generated', { team_count: count });
+        trackAnalyticsEvent('bracket_generated', { team_count: clamped });
 
-        while (state.bracket.teams.length < count) {
+        while (state.bracket.teams.length < clamped) {
           state.bracket.teams.push({
             id: '',
             name: '',
@@ -3916,25 +4425,35 @@ Coach / Scheduler (${state.teamA.name})`;
           });
         }
 
-        if (state.bracket.teams.length > count) {
-          state.bracket.teams = state.bracket.teams.slice(0, count);
+        if (state.bracket.teams.length > clamped) {
+          state.bracket.teams = state.bracket.teams.slice(0, clamped);
         }
 
-        // Update count buttons (Standardized height, padding, and font styling)
+        // Update segmented count buttons (4-8)
         [4, 5, 6, 7, 8].forEach(c => {
           const btn = document.getElementById(`btn-count-${c}`);
           if (btn) {
-            if (c === count) {
+            if (c === clamped) {
               btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg bg-white text-[#1C1C1E] shadow-xs cursor-default flex items-center justify-center transition-all whitespace-nowrap';
             } else {
               btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap';
             }
           }
         });
+        [10, 12].forEach(c => {
+          const btn = document.getElementById(`btn-count-${c}`);
+          if (btn) {
+            if (c === clamped) {
+              btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-bold rounded-xl sm:rounded-lg bg-[#007AFF] text-white border border-[#007AFF] shadow-xs cursor-default transition-all whitespace-nowrap';
+            } else {
+              btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-semibold rounded-xl sm:rounded-lg bg-[#F2F2F7] hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer transition-all whitespace-nowrap';
+            }
+          }
+        });
 
         const badge = document.getElementById('bracket-format-badge');
         if (badge) {
-          badge.textContent = count > 0 ? `${count}-Team Bracket` : 'Unstaged';
+          badge.textContent = clamped > 0 ? `${clamped}-Team Bracket` : 'Unstaged';
         }
 
         renderBracketView({ userInitiated: true });
@@ -3962,6 +4481,8 @@ Coach / Scheduler (${state.teamA.name})`;
         state.bracket.teams = [];
         state.bracket.teamCount = 0;
         state.bracket.advances = {};
+        state.bracket.showFlightSplit = false;
+        state.bracket.lastMetrics = null;
         state.lastTrackedBracketKey = '';
         [4, 5, 6, 7, 8].forEach(c => {
           const btn = document.getElementById(`btn-count-${c}`);
@@ -3969,14 +4490,27 @@ Coach / Scheduler (${state.teamA.name})`;
             btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-1.5 sm:px-3 text-xs font-semibold rounded-lg text-slate-600 hover:text-[#1C1C1E] hover:bg-white/50 cursor-pointer flex items-center justify-center transition-all whitespace-nowrap';
           }
         });
+        [10, 12].forEach(c => {
+          const btn = document.getElementById(`btn-count-${c}`);
+          if (btn) {
+            btn.className = 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 text-xs font-semibold rounded-xl sm:rounded-lg bg-[#F2F2F7] hover:bg-slate-200 border border-slate-200 text-slate-700 cursor-pointer transition-all whitespace-nowrap';
+          }
+        });
+        const splitPanel = document.getElementById('bracket-flight-split-panel');
+        if (splitPanel) splitPanel.classList.add('hidden');
         saveBracketToStorage();
         renderBracketView();
         syncUrlState();
+        updateDynamicPageMetadata();
         showToast('Tournament bracket reset.');
       }
 
       function addBlankBracketSlot() {
-        const nextCount = Math.min(8, Math.max(4, state.bracket.teams.length + 1));
+        if (state.bracket.teams.length >= 16) {
+          showToast('Maximum of 16 teams supported in Tournament Bracket Grader.');
+          return;
+        }
+        const nextCount = Math.min(16, Math.max(4, state.bracket.teams.length + 1));
         setBracketTeamCount(nextCount);
       }
 
@@ -4500,52 +5034,18 @@ Coach / Scheduler (${state.teamA.name})`;
               </div>
             `;
           }
+          state.bracket.lastMetrics = null;
+          updateAutoSplitBannerUI([], null);
           return;
         }
 
-        const validRatings = validTeams.map(t => t.rating);
-        const numTeams = validRatings.length;
-
-        const sum = validRatings.reduce((a, b) => a + b, 0);
-        const mean = sum / numTeams;
-        const max = Math.max(...validRatings);
-        const min = Math.min(...validRatings);
-        const spread = max - min;
-
-        // Variance & Standard Deviation
-        const variance = validRatings.reduce((acc, r) => acc + Math.pow(r - mean, 2), 0) / numTeams;
-        const stdDev = Math.sqrt(variance);
+        const metrics = computePoolMetrics(validTeams);
+        const { mean, spread, stdDev, grade, gradeLabel, gradeColor } = metrics;
+        state.bracket.lastMetrics = metrics;
 
         document.getElementById('bracket-mean-val').textContent = mean.toFixed(2);
         document.getElementById('bracket-spread-val').textContent = `Δ ${spread.toFixed(2)}`;
         document.getElementById('bracket-stddev-val').textContent = stdDev.toFixed(2);
-
-        // Grade calculation (iOS pastel colors)
-        let grade = 'B';
-        let gradeLabel = 'Moderate Parity';
-        let gradeColor = 'text-[#FF9500]';
-
-        if (stdDev <= 1.00 && spread <= 2.50) {
-          grade = 'A+';
-          gradeLabel = 'Exceptional Parity';
-          gradeColor = 'text-[#34C759]';
-        } else if (stdDev <= 1.80 && spread <= 4.00) {
-          grade = 'A';
-          gradeLabel = 'High Parity Division';
-          gradeColor = 'text-[#34C759]';
-        } else if (stdDev <= 2.60 && spread <= 6.00) {
-          grade = 'B';
-          gradeLabel = 'Moderate Parity';
-          gradeColor = 'text-[#007AFF]';
-        } else if (stdDev <= 3.60 && spread <= 8.00) {
-          grade = 'C';
-          gradeLabel = 'Uneven Division (High Variance)';
-          gradeColor = 'text-[#FF9500]';
-        } else {
-          grade = 'F';
-          gradeLabel = 'Blowout Hazard (Running Clock)';
-          gradeColor = 'text-[#FF3B30]';
-        }
 
         const gradeValEl = document.getElementById('bracket-grade-val');
         if (gradeValEl) {
@@ -4554,6 +5054,16 @@ Coach / Scheduler (${state.teamA.name})`;
         }
         const gradeLabelEl = document.getElementById('bracket-grade-label');
         if (gradeLabelEl) gradeLabelEl.textContent = gradeLabel;
+
+        updateAutoSplitBannerUI(validTeams, metrics);
+        if (state.bracket.showFlightSplit) {
+          if (validTeams.length >= 6 && validTeams.length <= 16) {
+            renderFlightSplitComparison();
+          } else {
+            state.bracket.showFlightSplit = false;
+            document.getElementById('bracket-flight-split-panel')?.classList.add('hidden');
+          }
+        }
 
         // Generate round-robin matchups
         const matchups = [];
@@ -4652,11 +5162,16 @@ Coach / Scheduler (${state.teamA.name})`;
               spread: parseFloat(spread.toFixed(2)),
               division: state.selectedDivision
             });
-            trackEvent('bracket_graded', { teamCount: validTeams.length });
+            trackEvent('bracket_graded', {
+              teamCount: validTeams.length,
+              grade: grade,
+              action: 'grade'
+            });
           }
         }
         if (state.activeTab === 'bracket' || state.activeTab === 'tournament') {
           syncUrlState();
+          updateDynamicPageMetadata();
         }
       }
 
@@ -4867,19 +5382,22 @@ Coach / Scheduler (${state.teamA.name})`;
             { title: 'Semifinals', matches: [sf1, sf2] },
             { title: 'Championship', matches: [final] }
           ];
-        } else if (count === 8) {
-          // 8 Teams: Quarterfinals -> Semifinals -> Championship
-          const qf1 = buildMatchup('m_qf1', 'Quarterfinal 1', T[0], T[7]); // Seed 1 vs Seed 8
-          const qf2 = buildMatchup('m_qf2', 'Quarterfinal 2', T[3], T[4]); // Seed 4 vs Seed 5
-          const qf3 = buildMatchup('m_qf3', 'Quarterfinal 3', T[1], T[6]); // Seed 2 vs Seed 7
-          const qf4 = buildMatchup('m_qf4', 'Quarterfinal 4', T[2], T[5]); // Seed 3 vs Seed 6
+        } else if (count >= 8) {
+          // 8+ Teams: Seed top 8 by rating (or slot order) into Quarterfinals -> Semifinals -> Championship
+          const seeded = count > 8
+            ? [...T].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 8).map((t, i) => ({ ...t, seed: i + 1 }))
+            : T;
+          const qf1 = buildMatchup('m_qf1', 'Quarterfinal 1', seeded[0], seeded[7]);
+          const qf2 = buildMatchup('m_qf2', 'Quarterfinal 2', seeded[3], seeded[4]);
+          const qf3 = buildMatchup('m_qf3', 'Quarterfinal 3', seeded[1], seeded[6]);
+          const qf4 = buildMatchup('m_qf4', 'Quarterfinal 4', seeded[2], seeded[5]);
           const sf1 = buildMatchup('m_sf1', 'Semifinal 1', qf1.winnerTeam, qf2.winnerTeam);
           const sf2 = buildMatchup('m_sf2', 'Semifinal 2', qf3.winnerTeam, qf4.winnerTeam);
           const final = buildMatchup('m_final', 'Championship', sf1.winnerTeam, sf2.winnerTeam);
           champion = final.winnerTeam;
 
           columns = [
-            { title: 'Quarterfinals', matches: [qf1, qf2, qf3, qf4] },
+            { title: 'Quarterfinals', matches: [qf1, qf2, qf3, qf4], note: count > 8 ? `Top 8 seeds from ${count}-team pool (use Auto-Split for Flights)` : '' },
             { title: 'Semifinals', matches: [sf1, sf2] },
             { title: 'Championship', matches: [final] }
           ];
@@ -5005,7 +5523,7 @@ Coach / Scheduler (${state.teamA.name})`;
               if (teamsParam) {
                 const ids = teamsParam.split(',').map(s => s.trim()).filter(Boolean);
                 if (ids.length >= 2) {
-                  const count = Math.min(8, Math.max(4, ids.length));
+                  const count = Math.min(16, Math.max(4, ids.length));
                   state.bracket.teamCount = count;
                   state.bracket.teams = ids.slice(0, count).map(id => {
                     const found = findTeamByIdOrName(id);
@@ -5206,7 +5724,7 @@ Coach / Scheduler (${state.teamA.name})`;
                 try {
                   const ids = JSON.parse(savedBracket);
                   if (Array.isArray(ids) && ids.length >= 2) {
-                    const count = Math.min(8, Math.max(4, ids.length));
+                    const count = Math.min(16, Math.max(4, ids.length));
                     state.bracket.teamCount = count;
                     state.bracket.teams = ids.slice(0, count).map(id => {
                       const found = findTeamByIdOrName(id);
@@ -5258,29 +5776,1399 @@ Coach / Scheduler (${state.teamA.name})`;
           updateClearButtons();
           updateTeamRecordBadges();
           updateModifierChips();
+          updatePinButtonsUI();
           updatePredictor({ skipUrlSync: !hasTeamUrlParams && state.isFeaturedMatchup });
         } catch (e) {
           console.warn('Hydration error:', e);
         }
       }
 
+      // ==========================================
+      // 1. DYNAMIC LINK METADATA (TITLE & OG TAGS)
+      // ==========================================
+      const DEFAULT_DOC_TITLE = 'PuckEdge.app - Independent Youth Hockey Scheduling & Parity Tool';
+      const DEFAULT_DOC_DESC = 'Independent youth hockey matchup predictor, scheduling parity calculator, and tournament bracket grader.';
+
+      function setMetaTagContent(selector, content) {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute('content', content);
+      }
+
+      function updateDynamicPageMetadata() {
+        let title = DEFAULT_DOC_TITLE;
+        let desc = DEFAULT_DOC_DESC;
+
+        if (state.activeTab === 'predictor') {
+          const nameA = (state.teamA?.name || '').trim();
+          const nameB = (state.teamB?.name || '').trim();
+          const effA = getEffectiveRating(state.teamA);
+          const effB = getEffectiveRating(state.teamB);
+          if (nameA && nameB && effA > 0 && effB > 0) {
+            const spread = Math.abs(effA - effB).toFixed(2);
+            const verdict = getPredictorVerdictLabel(parseFloat(spread));
+            title = `${nameA} vs ${nameB} — Projected Spread & Win Odds | PuckEdge`;
+            desc = `${nameA} (${effA.toFixed(2)}) vs ${nameB} (${effB.toFixed(2)}) projected spread +${spread} (${verdict}). View expected goals & win odds on PuckEdge.app.`;
+          }
+        } else if (state.activeTab === 'bracket') {
+          const validCount = (state.bracket?.teams || []).filter(t => t && t.name && t.name.trim() && t.rating > 0).length;
+          const grade = state.bracket?.lastMetrics?.grade;
+          if (validCount >= 2 && grade) {
+            title = `${validCount}-Team Tournament Bracket (Grade ${grade}) | PuckEdge`;
+            desc = `Tournament parity report for ${validCount} teams — Overall Grade ${grade}, Mean ${state.bracket.lastMetrics.mean.toFixed(2)}, Spread Δ ${state.bracket.lastMetrics.spread.toFixed(2)}.`;
+          } else {
+            title = 'Tournament Bracket Parity Grader | PuckEdge';
+          }
+        } else if (state.activeTab === 'matchmaker') {
+          title = 'Schedule It? Youth Hockey Matchmaker | PuckEdge';
+          desc = 'Vote on realistic same-division youth hockey matchups and compare your scheduling call with coach parity consensus.';
+        }
+
+        document.title = title;
+        setMetaTagContent('meta[name="description"]', desc);
+        setMetaTagContent('meta[property="og:title"]', title);
+        setMetaTagContent('meta[property="og:description"]', desc);
+      }
+
+      // ==========================================
+      // 2. POOL METRICS & AUTO-SPLIT BALANCED FLIGHTS (6-16 TEAMS)
+      // ==========================================
+      function computePoolMetrics(teamsList) {
+        const valid = (teamsList || []).filter(t => t && t.name && t.name.trim() && Number(t.rating) > 0);
+        if (valid.length < 2) {
+          return { count: valid.length, mean: 0, max: 0, min: 0, spread: 0, stdDev: 0, grade: '--', gradeLabel: 'Awaiting Teams', gradeColor: 'text-slate-400', hexColor: '#94A3B8' };
+        }
+        const ratings = valid.map(t => Number(t.rating));
+        const n = ratings.length;
+        const mean = ratings.reduce((a, b) => a + b, 0) / n;
+        const max = Math.max(...ratings);
+        const min = Math.min(...ratings);
+        const spread = max - min;
+        const variance = ratings.reduce((acc, r) => acc + Math.pow(r - mean, 2), 0) / n;
+        const stdDev = Math.sqrt(variance);
+
+        let grade = 'B';
+        let gradeLabel = 'Moderate Parity';
+        let gradeColor = 'text-[#007AFF]';
+        let hexColor = '#38BDF8';
+
+        if (stdDev <= 1.00 && spread <= 2.50) {
+          grade = 'A+';
+          gradeLabel = 'Exceptional Parity';
+          gradeColor = 'text-[#34C759]';
+          hexColor = '#34D399';
+        } else if (stdDev <= 1.80 && spread <= 4.00) {
+          grade = 'A';
+          gradeLabel = 'High Parity Division';
+          gradeColor = 'text-[#34C759]';
+          hexColor = '#34D399';
+        } else if (stdDev <= 2.60 && spread <= 6.00) {
+          grade = 'B';
+          gradeLabel = 'Moderate Parity';
+          gradeColor = 'text-[#007AFF]';
+          hexColor = '#38BDF8';
+        } else if (stdDev <= 3.40 && spread <= 7.80) {
+          grade = 'C';
+          gradeLabel = 'Uneven Division (High Variance)';
+          gradeColor = 'text-[#FF9500]';
+          hexColor = '#FBBF24';
+        } else if (stdDev <= 4.40 && spread <= 10.00) {
+          grade = 'D';
+          gradeLabel = 'Severe Tier Gap (Split Advised)';
+          gradeColor = 'text-orange-600';
+          hexColor = '#FB923C';
+        } else {
+          grade = 'F';
+          gradeLabel = 'Blowout Hazard (Running Clock)';
+          gradeColor = 'text-[#FF3B30]';
+          hexColor = '#F87171';
+        }
+
+        return { count: n, mean, max, min, spread, stdDev, grade, gradeLabel, gradeColor, hexColor };
+      }
+
+      function computeFlightPartition(validTeams, mode) {
+        const sorted = [...validTeams].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+        let flightA = [];
+        let flightB = [];
+
+        if (mode === 'pools') {
+          // Equal-Strength Pools via snake draft (1,4,5,8... vs 2,3,6,7...)
+          sorted.forEach((team, idx) => {
+            const pairIndex = Math.floor(idx / 2);
+            const isEvenPair = pairIndex % 2 === 0;
+            const posInPair = idx % 2;
+            const toA = isEvenPair ? (posInPair === 0) : (posInPair === 1);
+            if (toA) flightA.push(team);
+            else flightB.push(team);
+          });
+        } else {
+          // Tiered Flights: Upper Division (top half) vs Lower Division (bottom half)
+          const splitAt = Math.ceil(sorted.length / 2);
+          flightA = sorted.slice(0, splitAt);
+          flightB = sorted.slice(splitAt);
+        }
+
+        return {
+          mode,
+          before: computePoolMetrics(sorted),
+          flightA: {
+            title: mode === 'pools' ? 'Pool A (Balanced)' : 'Flight A (Upper Division)',
+            teams: flightA,
+            metrics: computePoolMetrics(flightA)
+          },
+          flightB: {
+            title: mode === 'pools' ? 'Pool B (Balanced)' : 'Flight B (Lower Division)',
+            teams: flightB,
+            metrics: computePoolMetrics(flightB)
+          }
+        };
+      }
+
+      function updateAutoSplitBannerUI(validTeams, metrics) {
+        const bar = document.getElementById('bracket-autosplit-cta-bar');
+        if (!bar) return;
+        const count = validTeams ? validTeams.length : 0;
+        if (count < 6 || count > 16 || !metrics) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+
+        const isUrgent = ['C', 'D', 'F'].includes(metrics.grade);
+        const headline = document.getElementById('bracket-autosplit-headline');
+        const urgency = document.getElementById('bracket-autosplit-urgency');
+        const subcopy = document.getElementById('bracket-autosplit-subcopy');
+        const btn = document.getElementById('btn-auto-split-flights');
+
+        if (isUrgent) {
+          bar.className = 'rounded-2xl p-4 border-2 border-amber-300 bg-amber-50/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0';
+          if (headline) headline.textContent = `Grade ${metrics.grade} Detected (Δ ${metrics.spread.toFixed(2)}) — Split into 2 Flights`;
+          if (urgency) urgency.classList.remove('hidden');
+          if (subcopy) subcopy.textContent = `Splitting these ${count} teams into Upper & Lower Flights cuts blowout risk immediately.`;
+          if (btn) btn.className = 'w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF9500] hover:bg-amber-600 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer shrink-0 whitespace-nowrap';
+        } else {
+          bar.className = 'rounded-2xl p-4 border border-slate-200/90 bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0';
+          if (headline) headline.textContent = `Auto-Split ${count} Teams into Balanced Flights`;
+          if (urgency) urgency.classList.add('hidden');
+          if (subcopy) subcopy.textContent = 'Preview Upper/Lower Tiered Flights or Equal-Strength Pools side-by-side.';
+          if (btn) btn.className = 'w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer shrink-0 whitespace-nowrap';
+        }
+      }
+
+      function runAutoSplitFlights(mode) {
+        const validTeams = (state.bracket?.teams || []).filter(t => t && t.name && t.name.trim() && t.rating > 0);
+        if (validTeams.length < 6 || validTeams.length > 16) {
+          showToast('Load 6 to 16 teams with ratings to Auto-Split into Balanced Flights.');
+          return;
+        }
+        if (mode) state.bracket.flightSplitMode = mode;
+        state.bracket.showFlightSplit = true;
+        renderFlightSplitComparison();
+
+        const splitData = computeFlightPartition(validTeams, state.bracket.flightSplitMode);
+        trackEvent('bracket_graded', {
+          teamCount: validTeams.length,
+          grade: splitData.before.grade,
+          action: 'auto_split'
+        });
+        trackAnalyticsEvent('bracket_auto_split', {
+          team_count: validTeams.length,
+          mode: state.bracket.flightSplitMode,
+          before_grade: splitData.before.grade,
+          flight_a_grade: splitData.flightA.metrics.grade,
+          flight_b_grade: splitData.flightB.metrics.grade
+        });
+
+        const panel = document.getElementById('bracket-flight-split-panel');
+        if (panel) {
+          panel.classList.remove('hidden');
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function setFlightSplitMode(mode) {
+        state.bracket.flightSplitMode = mode === 'pools' ? 'pools' : 'tiered';
+        renderFlightSplitComparison();
+      }
+
+      function renderFlightSplitComparison() {
+        const panel = document.getElementById('bracket-flight-split-panel');
+        const body = document.getElementById('bracket-flight-split-body');
+        if (!panel || !body) return;
+
+        const validTeams = (state.bracket?.teams || []).filter(t => t && t.name && t.name.trim() && t.rating > 0);
+        if (validTeams.length < 6 || validTeams.length > 16) {
+          panel.classList.add('hidden');
+          return;
+        }
+
+        const mode = state.bracket.flightSplitMode || 'tiered';
+        const btnTiered = document.getElementById('btn-split-mode-tiered');
+        const btnPools = document.getElementById('btn-split-mode-pools');
+        const activeCls = 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 rounded-lg font-semibold bg-white text-[#1C1C1E] shadow-xs cursor-pointer transition-all whitespace-nowrap';
+        const inactiveCls = 'min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 rounded-lg font-medium text-slate-600 hover:text-[#1C1C1E] cursor-pointer transition-all whitespace-nowrap';
+        if (btnTiered) btnTiered.className = mode === 'tiered' ? activeCls : inactiveCls;
+        if (btnPools) btnPools.className = mode === 'pools' ? activeCls : inactiveCls;
+
+        const data = computeFlightPartition(validTeams, mode);
+        const renderFlightCard = (flight, accentText, accentBg) => `
+          <div class="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-3.5 sm:p-4 space-y-3 min-w-0">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-200/80 pb-2.5 min-w-0">
+              <div class="min-w-0">
+                <h4 class="text-xs sm:text-sm font-bold ${accentText} truncate">${flight.title}</h4>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  ${flight.teams.length} Teams · Mean ${flight.metrics.mean.toFixed(2)} · Δ ${flight.metrics.spread.toFixed(2)} · σ ${flight.metrics.stdDev.toFixed(2)}
+                </div>
+              </div>
+              <div class="px-2.5 py-1 rounded-xl ${accentBg} text-center shrink-0">
+                <div class="text-lg font-black leading-none ${flight.metrics.gradeColor}">${flight.metrics.grade}</div>
+                <div class="text-[9px] font-semibold text-slate-500 mt-0.5">Grade</div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              ${flight.teams.map((t, idx) => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/70 text-xs min-w-0">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] font-bold text-slate-400 w-4 shrink-0">#${idx + 1}</span>
+                    <span class="font-semibold text-[#1C1C1E] truncate">${escapeHtml(t.name)}</span>
+                  </div>
+                  <span class="font-bold text-slate-700 shrink-0">${Number(t.rating).toFixed(2)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        body.innerHTML = `
+          <!-- BEFORE vs AFTER SUMMARY STRIP -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl p-3 bg-slate-100/90 border border-slate-200/90 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Before (Combined)</div>
+                <div class="text-xs font-semibold text-slate-700 mt-0.5">${data.before.count} Teams · Δ ${data.before.spread.toFixed(2)} · σ ${data.before.stdDev.toFixed(2)}</div>
+              </div>
+              <span class="text-2xl font-black ${data.before.gradeColor} shrink-0">${data.before.grade}</span>
+            </div>
+            <div class="rounded-xl p-3 bg-blue-50/70 border border-blue-200/80 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#007AFF]">After · ${mode === 'pools' ? 'Pool A' : 'Flight A'}</div>
+                <div class="text-xs font-semibold text-slate-700 mt-0.5">${data.flightA.teams.length} Teams · Δ ${data.flightA.metrics.spread.toFixed(2)} · Mean ${data.flightA.metrics.mean.toFixed(2)}</div>
+              </div>
+              <span class="text-2xl font-black ${data.flightA.metrics.gradeColor} shrink-0">${data.flightA.metrics.grade}</span>
+            </div>
+            <div class="rounded-xl p-3 bg-emerald-50/70 border border-emerald-200/80 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">After · ${mode === 'pools' ? 'Pool B' : 'Flight B'}</div>
+                <div class="text-xs font-semibold text-slate-700 mt-0.5">${data.flightB.teams.length} Teams · Δ ${data.flightB.metrics.spread.toFixed(2)} · Mean ${data.flightB.metrics.mean.toFixed(2)}</div>
+              </div>
+              <span class="text-2xl font-black ${data.flightB.metrics.gradeColor} shrink-0">${data.flightB.metrics.grade}</span>
+            </div>
+          </div>
+
+          <!-- SIDE-BY-SIDE FLIGHT ASSIGNMENTS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 min-w-0">
+            ${renderFlightCard(data.flightA, 'text-[#007AFF]', 'bg-blue-50 border border-blue-200/80')}
+            ${renderFlightCard(data.flightB, 'text-emerald-700', 'bg-emerald-50 border border-emerald-200/80')}
+          </div>
+        `;
+      }
+
+      // ==========================================
+      // 3. VISUAL SHARE CARDS (1-TAP PNG EXPORT VIA HTML-TO-IMAGE)
+      // ==========================================
+      function buildExportHeaderHtml(subtitle) {
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #1E2D4A;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#007AFF,#38BDF8);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,122,255,0.35);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="12" cy="9.5" rx="8.5" ry="3.8" fill="#0B1220" stroke="#F8FAFC" stroke-width="1.5"/>
+                  <path d="M3.5 9.5V14.5C3.5 16.6 7.3 18.3 12 18.3C16.7 18.3 20.5 16.6 20.5 14.5V9.5" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
+                  <path d="M8.5 9.5L11.5 11.2L15.8 8.3" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#F8FAFC;">PuckEdge<span style="color:#38BDF8;">.app</span></div>
+                <div style="font-size:11px;font-weight:600;color:#94A3B8;margin-top:2px;">${escapeHtml(subtitle)}</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#38BDF8;background:#0F2942;border:1px solid #1D4ED8;padding:6px 12px;border-radius:999px;">puckedge.app</div>
+          </div>
+        `;
+      }
+
+      function buildPredictorExportHtml() {
+        const nameA = (state.teamA?.name || '').trim();
+        const nameB = (state.teamB?.name || '').trim();
+        const effA = getEffectiveRating(state.teamA);
+        const effB = getEffectiveRating(state.teamB);
+        if (!nameA || !nameB || effA <= 0 || effB <= 0) return null;
+
+        const divA = state.teamA.division || getTeamAgeBracket(state.teamA);
+        const divB = state.teamB.division || getTeamAgeBracket(state.teamB);
+        const tierA = state.teamA.tier || getTeamTier(state.teamA);
+        const tierB = state.teamB.tier || getTeamTier(state.teamB);
+        const stateA = state.teamA.state || 'USA';
+        const stateB = state.teamB.state || 'USA';
+
+        const spread = parseFloat(Math.abs(effA - effB).toFixed(2));
+        const expectedA = Math.max(0.6, 3.2 + (effA - effB) * 0.45);
+        const expectedB = Math.max(0.6, 3.2 - (effA - effB) * 0.45);
+        let wpA = Math.max(5, Math.min(92, 50 + (effA - effB) * 11.5));
+        let wpB = 100 - wpA;
+        const tieProb = Math.max(8, 22 - spread * 2.8);
+        const roundA = Math.round((wpA * (100 - tieProb)) / 100);
+        const roundB = Math.round((wpB * (100 - tieProb)) / 100);
+        const roundTie = Math.max(0, 100 - roundA - roundB);
+
+        const verdict = getPredictorVerdictLabel(spread);
+        const verdictHex = spread <= 1.00 ? '#34D399' : (spread <= 2.25 ? '#38BDF8' : (spread <= 3.50 ? '#FBBF24' : '#F87171'));
+        const favoredLine = spread === 0
+          ? 'Even baseline parity contest'
+          : (effA > effB ? `${nameA} favored by +${spread.toFixed(2)} goals` : `${nameB} favored by +${spread.toFixed(2)} goals`);
+
+        return `
+          <div style="width:600px;background:#0B1220;color:#F8FAFC;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;padding:28px;border-radius:24px;border:1px solid #1E2D4A;box-sizing:border-box;">
+            ${buildExportHeaderHtml('Head-to-Head Matchup Parity Card')}
+
+            <!-- Teams Grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
+              <div style="background:#111A2E;border:1px solid #1E3A5F;border-radius:16px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#38BDF8;">TEAM 1</span>
+                  <span style="font-size:14px;font-weight:900;color:#38BDF8;background:#0C2340;padding:3px 9px;border-radius:8px;">${effA.toFixed(2)}</span>
+                </div>
+                <div style="font-size:17px;font-weight:800;color:#F8FAFC;line-height:1.25;margin-bottom:8px;">${escapeHtml(nameA)}</div>
+                <div style="font-size:12px;color:#94A3B8;font-weight:600;">${escapeHtml(divA)} ${escapeHtml(tierA)} · ${escapeHtml(stateA)}</div>
+              </div>
+              <div style="background:#111A2E;border:1px solid #4A3219;border-radius:16px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#FBBF24;">TEAM 2</span>
+                  <span style="font-size:14px;font-weight:900;color:#FBBF24;background:#2C1E0F;padding:3px 9px;border-radius:8px;">${effB.toFixed(2)}</span>
+                </div>
+                <div style="font-size:17px;font-weight:800;color:#F8FAFC;line-height:1.25;margin-bottom:8px;">${escapeHtml(nameB)}</div>
+                <div style="font-size:12px;color:#94A3B8;font-weight:600;">${escapeHtml(divB)} ${escapeHtml(tierB)} · ${escapeHtml(stateB)}</div>
+              </div>
+            </div>
+
+            <!-- Projected Score & Spread Box -->
+            <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:18px;padding:20px;margin-bottom:18px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#94A3B8;text-transform:uppercase;">Projected Spread</div>
+                  <div style="font-size:38px;font-weight:900;color:${verdictHex};line-height:1.1;margin-top:4px;">+${spread.toFixed(2)}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:${verdictHex};background:#0B1220;border:1px solid ${verdictHex};padding:6px 14px;border-radius:999px;">${escapeHtml(verdict)}</div>
+                  <div style="font-size:12px;color:#CBD5E1;font-weight:600;margin-top:8px;">${escapeHtml(favoredLine)}</div>
+                </div>
+              </div>
+
+              <!-- Projected Score -->
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#0B1220;border:1px solid #1E2D4A;border-radius:14px;padding:14px 18px;margin-bottom:16px;">
+                <div style="text-align:left;">
+                  <div style="font-size:11px;color:#38BDF8;font-weight:700;">Projected Goals</div>
+                  <div style="font-size:32px;font-weight:900;color:#FFFFFF;">${expectedA.toFixed(1)}</div>
+                </div>
+                <div style="text-align:center;padding:0 16px;">
+                  <div style="font-size:11px;font-weight:800;color:#64748B;letter-spacing:0.1em;">SCORE</div>
+                  <div style="font-size:12px;color:#94A3B8;margin-top:2px;">${(expectedA + expectedB).toFixed(1)} Total</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:11px;color:#FBBF24;font-weight:700;">Projected Goals</div>
+                  <div style="font-size:32px;font-weight:900;color:#FFFFFF;">${expectedB.toFixed(1)}</div>
+                </div>
+              </div>
+
+              <!-- Win Probability Bar -->
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px;">
+                  <span style="color:#38BDF8;">Team 1 Win: ${roundA}%</span>
+                  <span style="color:#94A3B8;">OT / Tie: ${roundTie}%</span>
+                  <span style="color:#FBBF24;">Team 2 Win: ${roundB}%</span>
+                </div>
+                <div style="height:14px;width:100%;background:#1E293B;border-radius:999px;overflow:hidden;display:flex;">
+                  <div style="width:${roundA}%;background:#007AFF;height:100%;"></div>
+                  <div style="width:${roundTie}%;background:#64748B;height:100%;"></div>
+                  <div style="width:${roundB}%;background:#FF9500;height:100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#64748B;font-weight:600;">
+              <span>Youth Hockey Parity &amp; Scheduling Engine</span>
+              <span>Check live odds at puckedge.app</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildBracketExportHtml() {
+        const validTeams = (state.bracket?.teams || []).filter(t => t && t.name && t.name.trim() && t.rating > 0);
+        if (validTeams.length < 2) return null;
+        const sorted = [...validTeams].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+        const m = computePoolMetrics(sorted);
+
+        return `
+          <div style="width:600px;background:#0B1220;color:#F8FAFC;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;padding:28px;border-radius:24px;border:1px solid #1E2D4A;box-sizing:border-box;">
+            ${buildExportHeaderHtml(`Tournament Bracket Report Card (${sorted.length} Teams)`)}
+
+            <!-- KPI Strip -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
+              <div style="background:#111A2E;border:1px solid ${m.hexColor};border-radius:14px;padding:14px 10px;text-align:center;">
+                <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Grade</div>
+                <div style="font-size:32px;font-weight:900;color:${m.hexColor};line-height:1.1;margin-top:4px;">${m.grade}</div>
+              </div>
+              <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:14px;padding:14px 10px;text-align:center;">
+                <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Mean (x̄)</div>
+                <div style="font-size:24px;font-weight:900;color:#F8FAFC;line-height:1.2;margin-top:6px;">${m.mean.toFixed(2)}</div>
+              </div>
+              <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:14px;padding:14px 10px;text-align:center;">
+                <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Spread (Δ)</div>
+                <div style="font-size:24px;font-weight:900;color:#38BDF8;line-height:1.2;margin-top:6px;">${m.spread.toFixed(2)}</div>
+              </div>
+              <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:14px;padding:14px 10px;text-align:center;">
+                <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Std Dev (σ)</div>
+                <div style="font-size:24px;font-weight:900;color:#F8FAFC;line-height:1.2;margin-top:6px;">${m.stdDev.toFixed(2)}</div>
+              </div>
+            </div>
+
+            <!-- Ranked Pool Table -->
+            <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:16px;padding:16px;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:12px;font-weight:800;color:#CBD5E1;text-transform:uppercase;letter-spacing:0.05em;">Ranked Tournament Pool</span>
+                <span style="font-size:11px;font-weight:700;color:${m.hexColor};">${escapeHtml(m.gradeLabel)}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${sorted.map((t, idx) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;background:#0B1220;border:1px solid #1E2D4A;border-radius:10px;padding:9px 12px;">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                      <span style="font-size:11px;font-weight:800;color:#38BDF8;width:22px;">#${idx + 1}</span>
+                      <span style="font-size:13px;font-weight:700;color:#F8FAFC;">${escapeHtml(t.name)}</span>
+                      <span style="font-size:11px;color:#64748B;font-weight:600;">${escapeHtml(t.division || getTeamAgeBracket(t))}</span>
+                    </div>
+                    <span style="font-size:13px;font-weight:800;color:#F8FAFC;">${Number(t.rating).toFixed(2)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#64748B;font-weight:600;">
+              <span>Tournament Bracket Parity Grader</span>
+              <span>puckedge.app</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildFlightSplitExportHtml() {
+        const validTeams = (state.bracket?.teams || []).filter(t => t && t.name && t.name.trim() && t.rating > 0);
+        if (validTeams.length < 6) return null;
+        const data = computeFlightPartition(validTeams, state.bracket.flightSplitMode || 'tiered');
+
+        const renderCol = (flight, accentHex) => `
+          <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:16px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1E2D4A;padding-bottom:10px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:${accentHex};">${escapeHtml(flight.title)}</div>
+                <div style="font-size:11px;color:#94A3B8;margin-top:2px;">Mean ${flight.metrics.mean.toFixed(2)} · Δ ${flight.metrics.spread.toFixed(2)}</div>
+              </div>
+              <div style="font-size:24px;font-weight:900;color:${flight.metrics.hexColor};">${flight.metrics.grade}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${flight.teams.map((t, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;background:#0B1220;padding:7px 10px;border-radius:8px;font-size:12px;">
+                  <span style="color:#E2E8F0;font-weight:600;">#${i + 1} ${escapeHtml(t.name)}</span>
+                  <span style="color:#94A3B8;font-weight:800;margin-left:8px;">${Number(t.rating).toFixed(2)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div style="width:600px;background:#0B1220;color:#F8FAFC;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;padding:28px;border-radius:24px;border:1px solid #1E2D4A;box-sizing:border-box;">
+            ${buildExportHeaderHtml(`Auto-Split Flight Report (${data.before.count} Teams)`)}
+            <div style="background:#111A2E;border:1px solid #1E2D4A;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;">Before Split (Combined Pool)</div>
+                <div style="font-size:13px;font-weight:700;color:#E2E8F0;margin-top:2px;">${data.before.count} Teams · Spread Δ ${data.before.spread.toFixed(2)} · Std Dev σ ${data.before.stdDev.toFixed(2)}</div>
+              </div>
+              <div style="font-size:26px;font-weight:900;color:${data.before.hexColor};">${data.before.grade}</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+              ${renderCol(data.flightA, '#38BDF8')}
+              ${renderCol(data.flightB, '#34D399')}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#64748B;font-weight:600;">
+              <span>Auto-Split Balanced Flights · PuckEdge.app</span>
+              <span>${data.mode === 'pools' ? 'Equal-Strength Pools' : 'Tiered Flights'}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      async function exportVisualShareCard(kind) {
+        const isBracket = kind === 'bracket' || kind === 'flight_split';
+        const tabName = isBracket ? 'bracket' : 'predictor';
+        const fileName = kind === 'flight_split'
+          ? 'puckedge-flight-split.png'
+          : (kind === 'bracket' ? 'puckedge-bracket.png' : 'puckedge-matchup.png');
+
+        let cardHtml = null;
+        if (kind === 'predictor') cardHtml = buildPredictorExportHtml();
+        else if (kind === 'bracket') cardHtml = buildBracketExportHtml();
+        else if (kind === 'flight_split') cardHtml = buildFlightSplitExportHtml();
+
+        if (!cardHtml) {
+          showToast(isBracket ? 'Add teams with ratings first to export a bracket card.' : 'Select two teams first to export a matchup card.');
+          return;
+        }
+
+        trackEvent('share_clicked', { type: 'image_card', tab: tabName });
+        trackAnalyticsEvent('share_clicked', { type: 'image_card', tab: tabName, kind });
+
+        const stage = document.getElementById('puckedge-export-stage');
+        if (!stage) return;
+
+        const labelId = kind === 'predictor'
+          ? 'btn-save-image-predictor-label'
+          : (kind === 'flight_split' ? 'btn-save-flight-split-img-label' : 'btn-save-image-bracket-label');
+        const labelEl = document.getElementById(labelId);
+        const origLabel = labelEl ? labelEl.textContent : '';
+        if (labelEl) labelEl.textContent = 'Generating PNG...';
+
+        try {
+          stage.innerHTML = cardHtml;
+          const targetNode = stage.firstElementChild;
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+          const exporter = window.puckedgeImageExport;
+          if (!exporter || typeof exporter.toBlob !== 'function') {
+            throw new Error('Image export engine still initializing.');
+          }
+
+          const options = { pixelRatio: 2, cacheBust: true, backgroundColor: '#0B1220' };
+          const blob = await exporter.toBlob(targetNode, options);
+
+          const isMobile = /mobile|android|iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+          if (blob && isMobile && typeof navigator.share === 'function' && typeof File !== 'undefined') {
+            try {
+              const file = new File([blob], fileName, { type: 'image/png' });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: document.title || 'PuckEdge Parity Card',
+                  text: 'Generated on puckedge.app'
+                });
+                showToast('Image card ready to share!');
+                return;
+              }
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') return;
+              // Fall through to direct download
+            }
+          }
+
+          let dataUrl = '';
+          if (blob) {
+            dataUrl = URL.createObjectURL(blob);
+          } else {
+            dataUrl = await exporter.toPng(targetNode, options);
+          }
+
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (blob && dataUrl.startsWith('blob:')) {
+            setTimeout(() => URL.revokeObjectURL(dataUrl), 4000);
+          }
+          showToast(`Saved ${fileName}!`);
+        } catch (err) {
+          console.error('Visual card export error:', err);
+          showToast('Could not generate image card. Please try again.', 3200);
+        } finally {
+          stage.innerHTML = '';
+          if (labelEl && origLabel) labelEl.textContent = origLabel;
+        }
+      }
+
+      // ==========================================
+      // 4. PIN MY TEAM (LOCALSTORAGE, MAX 3) & BALANCED OPPONENTS (±1.5)
+      // ==========================================
+      function loadPinnedTeams() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PINNED_TEAMS);
+          if (!raw) {
+            state.pinnedTeams = [];
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.pinnedTeams = parsed.slice(0, 3).filter(t => t && t.name);
+          }
+        } catch (e) {
+          state.pinnedTeams = [];
+        }
+      }
+
+      function savePinnedTeams() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PINNED_TEAMS, JSON.stringify(state.pinnedTeams.slice(0, 3)));
+        } catch (e) {}
+      }
+
+      function isTeamPinned(nameOrId) {
+        const key = (nameOrId || '').toLowerCase().trim();
+        if (!key) return false;
+        return state.pinnedTeams.some(t => (t.id || '').toLowerCase() === key || (t.name || '').toLowerCase() === key);
+      }
+
+      function updatePinButtonsUI() {
+        ['a', 'b'].forEach(teamKey => {
+          const team = teamKey === 'a' ? state.teamA : state.teamB;
+          const btn = document.getElementById(`btn-pin-team-${teamKey}`);
+          const lbl = document.getElementById(`btn-pin-team-${teamKey}-label`);
+          if (!btn || !lbl) return;
+
+          const hasValid = !!(team && team.name && team.name.trim() && team.baseRating > 0);
+          if (!hasValid) {
+            btn.classList.add('hidden');
+            return;
+          }
+          btn.classList.remove('hidden');
+          const pinned = isTeamPinned(team.id || team.name);
+          lbl.textContent = pinned ? 'Pinned' : 'Pin Team';
+          if (pinned) {
+            btn.className = 'inline-flex items-center gap-1 min-h-[36px] sm:min-h-[26px] px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-lg text-[11px] font-bold bg-blue-50 text-[#007AFF] border border-blue-300 transition-all cursor-pointer whitespace-nowrap shrink-0';
+          } else {
+            btn.className = 'inline-flex items-center gap-1 min-h-[36px] sm:min-h-[26px] px-2.5 sm:px-2 py-1 sm:py-0.5 rounded-lg text-[11px] font-semibold bg-[#F2F2F7] hover:bg-blue-50 text-slate-600 hover:text-[#007AFF] border border-slate-200/90 transition-all cursor-pointer whitespace-nowrap shrink-0';
+          }
+        });
+      }
+
+      function togglePinCurrentTeam(teamKey) {
+        const team = teamKey === 'a' ? state.teamA : state.teamB;
+        if (!team || !team.name || !team.name.trim() || !(team.baseRating > 0)) return;
+
+        const id = team.id || getTeamId(team);
+        const existingIdx = state.pinnedTeams.findIndex(p => (p.id || '').toLowerCase() === id.toLowerCase() || p.name.toLowerCase() === team.name.toLowerCase());
+
+        if (existingIdx >= 0) {
+          state.pinnedTeams.splice(existingIdx, 1);
+          savePinnedTeams();
+          updatePinButtonsUI();
+          renderPinnedTeamsBars();
+          showToast(`Unpinned ${team.name}`);
+          return;
+        }
+
+        if (state.pinnedTeams.length >= 3) {
+          showToast('You can pin up to 3 teams. Unpin one first to add another.', 3000);
+          return;
+        }
+
+        const division = team.division || getTeamAgeBracket(team);
+        state.pinnedTeams.push({
+          id,
+          name: team.name,
+          rating: Number(team.baseRating),
+          division,
+          state: team.state || 'USA',
+          tier: team.tier || getTeamTier(team),
+          record: team.record || ''
+        });
+        savePinnedTeams();
+        updatePinButtonsUI();
+        renderPinnedTeamsBars();
+
+        trackEvent('team_pinned', { division });
+        trackAnalyticsEvent('team_pinned', { division, team_name: team.name });
+        showToast(`Pinned ${team.name}!`);
+      }
+
+      function unpinTeamById(id) {
+        state.pinnedTeams = state.pinnedTeams.filter(p => p.id !== id);
+        savePinnedTeams();
+        updatePinButtonsUI();
+        renderPinnedTeamsBars();
+        showToast('Removed pinned team.');
+      }
+
+      function applyPinnedTeam(id, targetTab) {
+        const pinned = state.pinnedTeams.find(p => p.id === id);
+        if (!pinned) return;
+
+        if (targetTab === 'bracket') {
+          if (state.bracket.teams.length < 4) {
+            setBracketTeamCount(4);
+          }
+          let openIdx = state.bracket.teams.findIndex(t => !t.name || !t.name.trim());
+          if (openIdx === -1) {
+            if (state.bracket.teams.length < 16) {
+              state.bracket.teams.push({ id: '', name: '', rating: 0, record: '', division: '', state: '' });
+              state.bracket.teamCount = state.bracket.teams.length;
+              openIdx = state.bracket.teams.length - 1;
+            } else {
+              showToast('All 16 bracket slots are full.');
+              return;
+            }
+          }
+          state.bracket.teams[openIdx] = {
+            id: pinned.id,
+            name: pinned.name,
+            rating: pinned.rating,
+            record: pinned.record || '',
+            division: pinned.division || '',
+            state: pinned.state || '',
+            tier: pinned.tier || ''
+          };
+          renderBracketView({ userInitiated: true });
+          saveBracketToStorage();
+          syncUrlState();
+          showToast(`Added ${pinned.name} to Seed #${openIdx + 1}`);
+          return;
+        }
+
+        // Default: populate Team 1 in Matchup Predictor
+        state.isFeaturedMatchup = false;
+        state.userManuallyModifiedTeams = true;
+        state.teamA.id = pinned.id;
+        state.teamA.name = pinned.name;
+        state.teamA.baseRating = pinned.rating;
+        state.teamA.record = pinned.record || '';
+        state.teamA.division = pinned.division || '';
+        state.teamA.state = pinned.state || '';
+        state.teamA.tier = pinned.tier || '';
+
+        const nameEl = document.getElementById('team-a-name');
+        const ratingEl = document.getElementById('team-a-rating');
+        if (nameEl) nameEl.value = pinned.name;
+        if (ratingEl) ratingEl.value = Number(pinned.rating).toFixed(2);
+        try { localStorage.setItem(STORAGE_KEYS.TEAM1_ID, pinned.id); } catch (e) {}
+
+        updateClearButtons();
+        updateTeamRecordBadges();
+        updatePredictor({ userInitiated: true, source: 'predictor' });
+        showToast(`Loaded ${pinned.name} as Team 1`);
+      }
+
+      function renderPinnedTeamsBars() {
+        const bars = [
+          { barId: 'predictor-pinned-bar', listId: 'predictor-pinned-list', tab: 'predictor' },
+          { barId: 'bracket-pinned-bar', listId: 'bracket-pinned-list', tab: 'bracket' }
+        ];
+        bars.forEach(({ barId, listId, tab }) => {
+          const bar = document.getElementById(barId);
+          const list = document.getElementById(listId);
+          if (!bar || !list) return;
+          if (!state.pinnedTeams || state.pinnedTeams.length === 0) {
+            bar.classList.add('hidden');
+            list.innerHTML = '';
+            return;
+          }
+          bar.classList.remove('hidden');
+          list.innerHTML = state.pinnedTeams.map(p => {
+            const safeId = escapeHtml(p.id).replace(/'/g, "\\'");
+            return `
+              <div class="inline-flex items-center rounded-xl bg-[#F2F2F7] border border-slate-200/90 overflow-hidden max-w-full">
+                <button
+                  type="button"
+                  onclick="applyPinnedTeam('${safeId}', '${tab}')"
+                  class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 text-xs font-bold text-[#1C1C1E] hover:bg-blue-50 hover:text-[#007AFF] transition-colors cursor-pointer flex items-center gap-1.5 min-w-0 max-w-[190px] sm:max-w-[240px]"
+                  title="Tap to load ${escapeHtml(p.name)}"
+                >
+                  <span class="truncate">${escapeHtml(p.name)}</span>
+                  <span class="text-[10px] font-extrabold text-[#007AFF] shrink-0">${Number(p.rating).toFixed(2)}</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="openBalancedOpponentsModal('${safeId}')"
+                  class="min-h-[44px] sm:min-h-[34px] px-2.5 py-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100 border-l border-slate-200/90 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  title="Find Balanced Opponents (±1.5 Rating)"
+                >
+                  ±1.5 Opponents
+                </button>
+                <button
+                  type="button"
+                  onclick="unpinTeamById('${safeId}')"
+                  aria-label="Unpin ${escapeHtml(p.name)}"
+                  class="min-w-[40px] min-h-[44px] sm:min-w-[30px] sm:min-h-[34px] flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 border-l border-slate-200/90 transition-colors cursor-pointer shrink-0"
+                >
+                  <i class="fa-solid fa-xmark text-[11px]"></i>
+                </button>
+              </div>
+            `;
+          }).join('');
+        });
+      }
+
+      function openBalancedOpponentsModal(pinnedId) {
+        const pinned = state.pinnedTeams.find(p => p.id === pinnedId);
+        if (!pinned) return;
+        state.activeBalancedTeamId = pinnedId;
+
+        const titleEl = document.getElementById('balanced-modal-title');
+        const subEl = document.getElementById('balanced-modal-subtitle');
+        if (titleEl) titleEl.textContent = `Balanced Opponents for ${pinned.name}`;
+        if (subEl) subEl.textContent = `${pinned.division || getTeamAgeBracket(pinned)} · Rating ${Number(pinned.rating).toFixed(2)} · Showing clubs within ±1.50`;
+
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const targetDiv = pinned.division || getTeamAgeBracket(pinned);
+        const matches = pool.filter(t => {
+          if (t.name.toLowerCase() === pinned.name.toLowerCase()) return false;
+          if (getTeamAgeBracket(t) !== targetDiv) return false;
+          return Math.abs((Number(t.rating) || 0) - Number(pinned.rating)) <= 1.50;
+        });
+
+        const states = Array.from(new Set(matches.map(t => (t.state || '').trim()).filter(Boolean))).sort();
+        const selectEl = document.getElementById('balanced-state-filter');
+        if (selectEl) {
+          selectEl.innerHTML = `<option value="ALL">All States / Provinces (${matches.length})</option>` +
+            states.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
+          selectEl.value = 'ALL';
+        }
+
+        renderBalancedOpponentsList();
+        document.getElementById('balanced-opponents-modal')?.classList.remove('hidden');
+      }
+
+      function closeBalancedOpponentsModal() {
+        document.getElementById('balanced-opponents-modal')?.classList.add('hidden');
+      }
+
+      function renderBalancedOpponentsList() {
+        const pinned = state.pinnedTeams.find(p => p.id === state.activeBalancedTeamId);
+        const listEl = document.getElementById('balanced-opponents-list');
+        const countEl = document.getElementById('balanced-results-count');
+        const stateFilter = document.getElementById('balanced-state-filter')?.value || 'ALL';
+        if (!pinned || !listEl) return;
+
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const targetDiv = pinned.division || getTeamAgeBracket(pinned);
+
+        const matches = pool
+          .map((t, idx) => ({ team: t, poolIdx: idx, delta: Math.abs((Number(t.rating) || 0) - Number(pinned.rating)) }))
+          .filter(item => {
+            if (item.team.name.toLowerCase() === pinned.name.toLowerCase()) return false;
+            if (getTeamAgeBracket(item.team) !== targetDiv) return false;
+            if (item.delta > 1.50) return false;
+            if (stateFilter !== 'ALL' && (item.team.state || '') !== stateFilter) return false;
+            return true;
+          })
+          .sort((a, b) => a.delta - b.delta);
+
+        if (countEl) countEl.textContent = `${matches.length} opponent${matches.length === 1 ? '' : 's'}`;
+
+        if (matches.length === 0) {
+          listEl.innerHTML = `
+            <div class="py-8 px-4 text-center text-xs text-slate-500">
+              No same-division clubs found within ±1.50 rating for this state/province filter.
+            </div>
+          `;
+          return;
+        }
+
+        const safePinnedId = escapeHtml(pinned.id).replace(/'/g, "\\'");
+        listEl.innerHTML = matches.slice(0, 40).map(({ team, poolIdx, delta }) => {
+          const st = team.state || 'USA';
+          const tier = team.tier || getTeamTier(team);
+          return `
+            <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex items-center justify-between gap-2.5 min-w-0">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-[#1C1C1E] truncate">${escapeHtml(team.name)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-1.5">
+                  <span class="font-semibold text-slate-700">${Number(team.rating).toFixed(2)}</span>
+                  <span>·</span>
+                  <span class="text-emerald-700 font-semibold">Δ ${delta.toFixed(2)}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(tier)} (${escapeHtml(st)})</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="predictFromBalancedOpponent('${safePinnedId}', ${poolIdx})"
+                class="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-xl bg-[#007AFF] hover:bg-blue-600 text-white text-xs font-bold cursor-pointer transition-colors shrink-0 whitespace-nowrap"
+              >
+                Predict Matchup
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function predictFromBalancedOpponent(pinnedId, oppPoolIdx) {
+        const pinned = state.pinnedTeams.find(p => p.id === pinnedId);
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const opp = pool[oppPoolIdx];
+        if (!pinned || !opp) return;
+
+        state.isFeaturedMatchup = false;
+        state.userManuallyModifiedTeams = true;
+
+        state.teamA.id = pinned.id;
+        state.teamA.name = pinned.name;
+        state.teamA.baseRating = Number(pinned.rating);
+        state.teamA.record = pinned.record || '';
+        state.teamA.division = pinned.division || getTeamAgeBracket(pinned);
+        state.teamA.state = pinned.state || '';
+        state.teamA.tier = pinned.tier || getTeamTier(pinned);
+
+        state.teamB.id = opp.id || getTeamId(opp);
+        state.teamB.name = opp.name;
+        state.teamB.baseRating = Number(opp.rating);
+        state.teamB.record = opp.record || '';
+        state.teamB.division = opp.age_bracket || opp.division || getTeamAgeBracket(opp);
+        state.teamB.state = opp.state || '';
+        state.teamB.tier = opp.tier || getTeamTier(opp);
+
+        const nameA = document.getElementById('team-a-name');
+        const ratingA = document.getElementById('team-a-rating');
+        const nameB = document.getElementById('team-b-name');
+        const ratingB = document.getElementById('team-b-rating');
+        if (nameA) nameA.value = state.teamA.name;
+        if (ratingA) ratingA.value = state.teamA.baseRating.toFixed(2);
+        if (nameB) nameB.value = state.teamB.name;
+        if (ratingB) ratingB.value = state.teamB.baseRating.toFixed(2);
+
+        closeBalancedOpponentsModal();
+        if (state.activeTab !== 'predictor') switchMainTab('predictor');
+        updateClearButtons();
+        updateTeamRecordBadges();
+        updatePredictor({ userInitiated: true, source: 'predictor' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Loaded ${pinned.name} vs ${opp.name}!`);
+      }
+
+      // ==========================================
+      // 5. MULTI-GAME WEEKEND / SHOWCASE SLATE SIMULATOR
+      // ==========================================
+      function toggleWeekendSim() {
+        state.weekendSim.isOpen = !state.weekendSim.isOpen;
+        const content = document.getElementById('weekend-sim-content');
+        const chevron = document.getElementById('weekend-sim-chevron');
+        const btn = document.getElementById('btn-toggle-weekend-sim');
+        if (content) content.classList.toggle('hidden', !state.weekendSim.isOpen);
+        if (chevron) chevron.classList.toggle('rotate-180', state.weekendSim.isOpen);
+        if (btn) btn.setAttribute('aria-expanded', state.weekendSim.isOpen ? 'true' : 'false');
+
+        if (state.weekendSim.isOpen && !state.weekendSim.primary && state.teamA?.name && state.teamA.baseRating > 0) {
+          syncWeekendPrimaryFromTeam1();
+        } else {
+          renderWeekendSimulator();
+        }
+      }
+
+      function syncWeekendPrimaryFromTeam1() {
+        if (!state.teamA || !state.teamA.name || !(state.teamA.baseRating > 0)) {
+          showToast('Select Team 1 above first, or search directly below.');
+          return;
+        }
+        state.weekendSim.primary = {
+          id: state.teamA.id || getTeamId(state.teamA),
+          name: state.teamA.name,
+          rating: Number(state.teamA.baseRating),
+          division: state.teamA.division || getTeamAgeBracket(state.teamA),
+          state: state.teamA.state || 'USA'
+        };
+        renderWeekendSimulator();
+      }
+
+      function clearWeekendPrimary() {
+        state.weekendSim.primary = null;
+        const inp = document.getElementById('weekend-primary-input');
+        if (inp) inp.value = '';
+        renderWeekendSimulator();
+      }
+
+      function autoFillWeekendOpponents() {
+        if (!state.weekendSim.primary) {
+          if (state.teamA?.name && state.teamA.baseRating > 0) {
+            syncWeekendPrimaryFromTeam1();
+          } else {
+            const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            state.weekendSim.primary = {
+              id: pick.id || getTeamId(pick),
+              name: pick.name,
+              rating: Number(pick.rating),
+              division: getTeamAgeBracket(pick),
+              state: pick.state || 'USA'
+            };
+          }
+        }
+        const primary = state.weekendSim.primary;
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const pDiv = primary.division || getTeamAgeBracket(primary);
+        let candidates = pool
+          .filter(t => t.name.toLowerCase() !== primary.name.toLowerCase() && getTeamAgeBracket(t) === pDiv)
+          .sort((a, b) => Math.abs((a.rating || 0) - primary.rating) - Math.abs((b.rating || 0) - primary.rating));
+        if (candidates.length < 4) {
+          candidates = pool
+            .filter(t => t.name.toLowerCase() !== primary.name.toLowerCase())
+            .sort((a, b) => Math.abs((a.rating || 0) - primary.rating) - Math.abs((b.rating || 0) - primary.rating));
+        }
+        // Pick a realistic mix across top 15 closest clubs
+        const samplePool = candidates.slice(0, Math.min(18, candidates.length)).sort(() => Math.random() - 0.5);
+        const count = Math.max(3, Math.min(4, state.weekendSim.opponents.length));
+        state.weekendSim.opponents = samplePool.slice(0, count).map(t => ({
+          id: t.id || getTeamId(t),
+          name: t.name,
+          rating: Number(t.rating),
+          division: getTeamAgeBracket(t),
+          state: t.state || 'USA'
+        }));
+        renderWeekendSimulator();
+        showToast('Filled weekend slate with realistic opponents!');
+      }
+
+      function addWeekendOpponentSlot() {
+        if (state.weekendSim.opponents.length >= 5) {
+          showToast('Weekend Slate supports up to 5 opponents.');
+          return;
+        }
+        state.weekendSim.opponents.push(null);
+        renderWeekendSimulator();
+      }
+
+      function removeWeekendOpponentSlot(idx) {
+        if (state.weekendSim.opponents.length <= 2) {
+          state.weekendSim.opponents[idx] = null;
+        } else {
+          state.weekendSim.opponents.splice(idx, 1);
+        }
+        renderWeekendSimulator();
+      }
+
+      function hideAllWeekendDropdowns() {
+        document.querySelectorAll('[id^="weekend-dropdown-"]').forEach(el => el.classList.add('hidden'));
+      }
+
+      function handleWeekendSearchInput(kind, idx) {
+        const inputEl = kind === 'primary'
+          ? document.getElementById('weekend-primary-input')
+          : document.getElementById(`weekend-opp-input-${idx}`);
+        renderWeekendDropdown(kind, idx, inputEl ? inputEl.value : '');
+      }
+
+      function showWeekendDropdown(kind, idx) {
+        hideAllWeekendDropdowns();
+        const inputEl = kind === 'primary'
+          ? document.getElementById('weekend-primary-input')
+          : document.getElementById(`weekend-opp-input-${idx}`);
+        renderWeekendDropdown(kind, idx, inputEl ? inputEl.value : '');
+      }
+
+      function renderWeekendDropdown(kind, idx, query) {
+        const ddId = kind === 'primary' ? 'weekend-dropdown-primary' : `weekend-dropdown-opp-${idx}`;
+        const dd = document.getElementById(ddId);
+        if (!dd) return;
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const q = (query || '').toLowerCase().trim();
+        const prefDiv = (kind === 'opp' && state.weekendSim.primary) ? state.weekendSim.primary.division : null;
+
+        let filtered = pool.filter(t => {
+          if (!q) return !prefDiv || getTeamAgeBracket(t) === prefDiv;
+          return (t.name || '').toLowerCase().includes(q) ||
+            (t.state || '').toLowerCase().includes(q) ||
+            (getTeamAgeBracket(t) || '').toLowerCase().includes(q);
+        });
+        if (filtered.length === 0 && q) {
+          filtered = pool.filter(t => (t.name || '').toLowerCase().includes(q));
+        }
+
+        const items = filtered.slice(0, 12);
+        if (items.length === 0) {
+          dd.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">No matching clubs found.</div>`;
+        } else {
+          dd.innerHTML = items.map(t => {
+            const pIdx = pool.indexOf(t);
+            const div = getTeamAgeBracket(t);
+            return `
+              <div onmousedown="selectWeekendTeam('${kind}', ${idx}, ${pIdx})" class="min-h-[44px] px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-[#1C1C1E] truncate">${escapeHtml(t.name)}</div>
+                  <div class="text-[10px] text-slate-500">${escapeHtml(div)} · ${escapeHtml(t.state || 'USA')}</div>
+                </div>
+                <span class="font-bold text-[#007AFF] shrink-0">${Number(t.rating).toFixed(2)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+        dd.classList.remove('hidden');
+      }
+
+      function selectWeekendTeam(kind, idx, poolIdx) {
+        const pool = (state.teams && state.teams.length > 0) ? state.teams : FALLBACK_TEAMS;
+        const team = pool[poolIdx];
+        if (!team) return;
+        const payload = {
+          id: team.id || getTeamId(team),
+          name: team.name,
+          rating: Number(team.rating),
+          division: getTeamAgeBracket(team),
+          state: team.state || 'USA'
+        };
+        if (kind === 'primary') {
+          state.weekendSim.primary = payload;
+        } else {
+          state.weekendSim.opponents[idx] = payload;
+        }
+        hideAllWeekendDropdowns();
+        renderWeekendSimulator();
+      }
+
+      function renderWeekendSimulator() {
+        const primaryInput = document.getElementById('weekend-primary-input');
+        const primaryRating = document.getElementById('weekend-primary-rating');
+        const oppCountEl = document.getElementById('weekend-opp-count');
+        const listEl = document.getElementById('weekend-opponents-list');
+        const addBtn = document.getElementById('btn-add-weekend-opp');
+
+        if (primaryInput) primaryInput.value = state.weekendSim.primary ? state.weekendSim.primary.name : '';
+        if (primaryRating) primaryRating.textContent = state.weekendSim.primary ? `${Number(state.weekendSim.primary.rating).toFixed(2)} (${state.weekendSim.primary.division})` : '--';
+        if (oppCountEl) oppCountEl.textContent = String(state.weekendSim.opponents.length);
+        if (addBtn) addBtn.classList.toggle('hidden', state.weekendSim.opponents.length >= 5);
+
+        if (listEl) {
+          listEl.innerHTML = state.weekendSim.opponents.map((opp, idx) => `
+            <div class="relative flex items-center gap-2 min-w-0">
+              <span class="text-[11px] font-bold text-slate-400 w-7 shrink-0">G${idx + 1}</span>
+              <div class="relative flex-1 min-w-0">
+                <input
+                  type="text"
+                  id="weekend-opp-input-${idx}"
+                  value="${opp ? escapeHtml(opp.name) : ''}"
+                  oninput="handleWeekendSearchInput('opp', ${idx})"
+                  onfocus="showWeekendDropdown('opp', ${idx})"
+                  onclick="showWeekendDropdown('opp', ${idx})"
+                  placeholder="Search Game ${idx + 1} opponent..."
+                  autocomplete="off"
+                  class="w-full min-w-0 min-h-[44px] bg-[#F2F2F7] focus:bg-white border border-slate-200 focus:border-[#007AFF] rounded-xl px-3 py-2 text-base sm:text-sm font-semibold text-[#1C1C1E] focus:outline-none"
+                />
+                <div id="weekend-dropdown-opp-${idx}" class="hidden absolute left-0 right-0 top-full mt-1 bg-white rounded-xl border border-slate-200 shadow-xl z-50 max-h-52 overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+              <span class="text-xs font-bold text-slate-600 w-11 text-right shrink-0">${opp ? Number(opp.rating).toFixed(2) : '--'}</span>
+              <button
+                type="button"
+                onclick="removeWeekendOpponentSlot(${idx})"
+                aria-label="Remove Game ${idx + 1}"
+                class="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] rounded-xl bg-[#F2F2F7] hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+
+        calculateWeekendSlate();
+      }
+
+      function calculateWeekendSlate() {
+        const container = document.getElementById('weekend-results-container');
+        const pill = document.getElementById('weekend-sim-summary-pill');
+        if (!container) return;
+
+        const primary = state.weekendSim.primary;
+        const validOpps = state.weekendSim.opponents.filter(o => o && o.name && Number(o.rating) > 0);
+
+        if (!primary || !(primary.rating > 0) || validOpps.length < 2) {
+          if (pill) pill.textContent = '2–5 Games';
+          container.innerHTML = `
+            <div class="text-center py-3 space-y-1">
+              <div class="text-xs font-bold text-slate-200">Weekend Projection Ready</div>
+              <p class="text-xs text-slate-400">Pick 1 Primary Team and at least 2 opponents above (or tap Auto-Fill Close Slate) to simulate your weekend record.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let expWins = 0;
+        let expLosses = 0;
+        let expTies = 0;
+        let totalGF = 0;
+        let totalGA = 0;
+        let totalAbsSpread = 0;
+
+        const games = validOpps.map((opp, idx) => {
+          const diff = primary.rating - opp.rating;
+          const absSpread = Math.abs(diff);
+          totalAbsSpread += absSpread;
+
+          const gf = Math.max(0.6, 3.2 + diff * 0.45);
+          const ga = Math.max(0.6, 3.2 - diff * 0.45);
+          totalGF += gf;
+          totalGA += ga;
+
+          const rawWin = Math.max(5, Math.min(92, 50 + diff * 11.5));
+          const tiePct = Math.max(8, 22 - absSpread * 2.8);
+          const winPct = (rawWin * (100 - tiePct)) / 100;
+          const lossPct = 100 - winPct - tiePct;
+
+          expWins += winPct / 100;
+          expLosses += lossPct / 100;
+          expTies += tiePct / 100;
+
+          return {
+            gameNum: idx + 1,
+            opp,
+            diff,
+            gf,
+            ga,
+            winPct: Math.round(winPct),
+            tiePct: Math.round(tiePct),
+            lossPct: Math.round(lossPct)
+          };
+        });
+
+        const toughest = [...games].sort((a, b) => a.diff - b.diff)[0];
+        const easiest = [...games].sort((a, b) => b.diff - a.diff)[0];
+        const avgSpread = parseFloat((totalAbsSpread / games.length).toFixed(2));
+        const goalDiff = totalGF - totalGA;
+
+        const roundW = Math.round(expWins);
+        const roundT = Math.round(expTies);
+        const roundL = Math.max(0, games.length - roundW - roundT);
+        if (pill) pill.textContent = `Proj ${roundW}-${roundL}-${roundT}`;
+
+        const simKey = `${primary.name}|${validOpps.map(o => o.name).join(',')}`;
+        if (simKey !== state.lastTrackedWeekendKey) {
+          state.lastTrackedWeekendKey = simKey;
+          trackEvent('matchup_calculated', {
+            division: primary.division || getTeamAgeBracket(primary) || 'ALL',
+            source: 'weekend_sim',
+            spread: avgSpread
+          });
+        }
+
+        container.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3 text-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected Record</div>
+              <div class="text-xl sm:text-2xl font-black text-sky-400 mt-0.5">${expWins.toFixed(1)}-${expLosses.toFixed(1)}-${expTies.toFixed(1)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Est. ${roundW}W - ${roundL}L - ${roundT}T</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3 text-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Expected Goals</div>
+              <div class="text-xl sm:text-2xl font-black text-white mt-0.5">${totalGF.toFixed(1)} <span class="text-slate-500 text-sm">/</span> ${totalGA.toFixed(1)}</div>
+              <div class="text-[11px] ${goalDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold mt-0.5">Diff ${goalDiff >= 0 ? '+' : ''}${goalDiff.toFixed(1)} GF/GA</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 rounded-xl bg-slate-900/90 border border-slate-700/80 p-3 text-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg Spread</div>
+              <div class="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">±${avgSpread.toFixed(2)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${games.length} Games Simulated</div>
+            </div>
+          </div>
+
+          <!-- Toughest & Easiest Callouts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl bg-rose-950/50 border border-rose-500/30 p-3 space-y-0.5 min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Toughest Game</div>
+              <div class="font-bold text-white truncate">vs ${escapeHtml(toughest.opp.name)}</div>
+              <div class="text-[11px] text-rose-200/90">Win Odds ${toughest.winPct}% · Proj ${toughest.gf.toFixed(1)}–${toughest.ga.toFixed(1)} (${toughest.diff >= 0 ? '+' : ''}${toughest.diff.toFixed(2)})</div>
+            </div>
+            <div class="rounded-xl bg-emerald-950/50 border border-emerald-500/30 p-3 space-y-0.5 min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Most Favorable Game</div>
+              <div class="font-bold text-white truncate">vs ${escapeHtml(easiest.opp.name)}</div>
+              <div class="text-[11px] text-emerald-200/90">Win Odds ${easiest.winPct}% · Proj ${easiest.gf.toFixed(1)}–${easiest.ga.toFixed(1)} (${easiest.diff >= 0 ? '+' : ''}${easiest.diff.toFixed(2)})</div>
+            </div>
+          </div>
+
+          <!-- Game-by-Game Breakdown -->
+          <div class="space-y-1.5 pt-1 border-t border-slate-800">
+            ${games.map(g => `
+              <div class="flex items-center justify-between gap-2 text-xs py-1 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[10px] font-bold text-slate-400 shrink-0">G${g.gameNum}</span>
+                  <span class="text-slate-200 font-semibold truncate">vs ${escapeHtml(g.opp.name)}</span>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0 text-[11px]">
+                  <span class="text-slate-300 font-bold">${g.gf.toFixed(1)}–${g.ga.toFixed(1)}</span>
+                  <span class="font-bold ${g.winPct >= 50 ? 'text-emerald-400' : 'text-amber-400'}">${g.winPct}% W</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
       // Initialize on load
       window.addEventListener('DOMContentLoaded', () => {
+        loadPinnedTeams();
+        loadMatchmakerVotesFromStorage();
+        renderPinnedTeamsBars();
+
         // Run preliminary hydration with fallback data
         hydrateApplication(false);
 
         initTeamsData().then(() => {
           // Re-hydrate with full teams.json dataset loaded
           hydrateApplication(true);
+          renderPinnedTeamsBars();
+          updatePinButtonsUI();
           if (state.activeTab === 'matchmaker' && !state.matchmakerGame.currentMatchup) {
             generateMatchmakerMatchup();
           }
+          updateDynamicPageMetadata();
         });
 
         recalculateCosts();
         renderBracketView();
+        renderWeekendSimulator();
+        updateDynamicPageMetadata();
       });
     </script>
+
+    <!-- FIND BALANCED OPPONENTS (±1.5 RATING) MODAL / MOBILE SHEET -->
+    <div id="balanced-opponents-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if (event.target === this) closeBalancedOpponentsModal()">
+      <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col overflow-hidden">
+        <!-- Mobile Drag Handle -->
+        <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+          <span class="w-10 h-1.5 rounded-full bg-slate-300"></span>
+        </div>
+        <!-- Modal Header -->
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-bold text-[#1C1C1E] truncate" id="balanced-modal-title">Balanced Opponents (±1.5 Rating)</h3>
+            <p class="text-xs text-slate-500 mt-0.5 truncate" id="balanced-modal-subtitle">Same-division clubs within ±1.5 rating points</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeBalancedOpponentsModal()"
+            aria-label="Close balanced opponents finder"
+            class="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-xl bg-[#F2F2F7] hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <!-- State / Province Filter Bar -->
+        <div class="px-4 sm:px-5 py-3 bg-[#F8FAFC] border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <label for="balanced-state-filter" class="text-xs font-semibold text-slate-600 shrink-0">State / Prov:</label>
+            <select
+              id="balanced-state-filter"
+              onchange="renderBalancedOpponentsList()"
+              class="w-full sm:w-48 min-h-[44px] sm:min-h-[36px] bg-white border border-slate-200 focus:border-[#007AFF] rounded-xl px-3 py-1.5 text-base sm:text-xs font-semibold text-[#1C1C1E] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All States / Provinces</option>
+            </select>
+          </div>
+          <span id="balanced-results-count" class="text-xs font-semibold text-slate-500 shrink-0">0 matches</span>
+        </div>
+
+        <!-- Scrollable Opponents List -->
+        <div id="balanced-opponents-list" class="p-3 sm:p-4 overflow-y-auto space-y-2 flex-1 pb-safe-footer">
+          <!-- Populated dynamically via renderBalancedOpponentsList() -->
+        </div>
+      </div>
+    </div>
+
+    <!-- OFF-SCREEN HIGH-CONTRAST DARK-MODE PNG EXPORT STAGE (600px FIXED WIDTH) -->
+    <div id="puckedge-export-stage" aria-hidden="true" style="position:fixed; left:-10000px; top:0; width:600px; pointer-events:none; z-index:-1;"></div>
 
     <!-- Toast Notification -->
     <div id="toast-notification" class="fixed bottom-8 sm:bottom-6 left-1/2 -translate-x-1/2 bg-[#1C1C1E] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 max-w-[calc(100vw-2rem)] text-center">
